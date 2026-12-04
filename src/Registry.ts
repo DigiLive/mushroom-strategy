@@ -317,24 +317,21 @@ class Registry {
     }
 
     const stateObj = Registry.hassStates[entity.entity_id];
+    const canFormatEntityName = typeof Registry._hass.formatEntityName === 'function';
 
-    if (typeof Registry._hass.formatEntityName !== 'function') {
-      logMessage(lvlDebug, 'formatEntityName is not available in the Home Assistant instance.');
-
-      if (typeof entity.name === 'string') {
-        return entity.name;
-      }
-
-      return stateObj?.attributes?.friendly_name || entity.original_name || entity.entity_id;
+    if (canFormatEntityName && stateObj) {
+      return Registry._hass.formatEntityName(stateObj, resolvedName);
     }
 
-    if (!stateObj) {
+    if (canFormatEntityName) {
       logMessage(lvlDebug, 'State object for entity_id ' + entity.entity_id + ' is not available.');
-
-      return (typeof entity.name === 'string' ? entity.name : null) || entity.original_name || entity.entity_id;
+    } else {
+      logMessage(lvlDebug, 'formatEntityName is not available in the Home Assistant instance.');
     }
 
-    return Registry._hass.formatEntityName(stateObj, resolvedName);
+    const registryName = typeof entity.name === 'string' ? entity.name : undefined;
+
+    return registryName || stateObj?.attributes?.friendly_name || entity.original_name || entity.entity_id;
   };
 
   /**
