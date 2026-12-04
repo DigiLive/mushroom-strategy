@@ -1,6 +1,7 @@
 name: Feature Request
 description: Suggest a new feature or improvement for the project.
-labels: ['enhancement', 'triage']
+labels: ['triage']
+type: feature
 body:
   - type: markdown
     attributes:

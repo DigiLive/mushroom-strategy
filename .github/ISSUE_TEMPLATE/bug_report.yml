@@ -1,6 +1,7 @@
 name: Bug Report
 description: File a bug report to help us improve the project.
-labels: ['bug', 'triage']
+labels: ['triage']
+type: bug
 body:
   - type: markdown
     attributes:
