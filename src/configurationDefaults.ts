@@ -13,7 +13,6 @@ export const ConfigurationDefaults: StrategyConfig = {
     },
     undisclosed: {
       // TODO: Refactor undisclosed to other.
-      area_id: 'undisclosed',
       hidden: false,
       icon: 'mdi:floor-plan',
       name: localize('generic.undisclosed'),

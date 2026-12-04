@@ -17,7 +17,7 @@ import {
 } from './types/strategy/strategy-generics';
 
 import { logMessage, lvlDebug, lvlFatal, lvlOff, lvlWarn, setDebugLevel } from './utilities/debug';
-import setupCustomLocalize, { localize } from './utilities/localize';
+import setupCustomLocalize from './utilities/localize';
 import RegistryFilter from './utilities/RegistryFilter';
 
 /**
@@ -197,13 +197,11 @@ class Registry {
       area_id: 'undisclosed',
       created_at: 0,
       floor_id: null,
-      hidden: false,
       humidity_entity_id: null,
-      icon: 'mdi:floor-plan',
+      icon: null, // Redefined in configuration Defaults
       labels: [],
       modified_at: 0,
-      name: localize('generic.undisclosed'),
-      order: Infinity,
+      name: 'undefined', // Redefined in configuration Defaults
       picture: null,
       temperature_entity_id: null,
     });
