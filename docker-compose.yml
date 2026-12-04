@@ -1,0 +1,13 @@
+services:
+  ha-test:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: ha-test
+    restart: unless-stopped
+    stop_grace_period: 60s
+    environment:
+      - TZ=Europe/Amsterdam
+    ports:
+      - "8123:8123"
+    volumes:
+      - ../test-environment-config:/config
+      - ./dist:/config/www/community/mushroom-strategy
