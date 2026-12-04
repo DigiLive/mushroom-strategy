@@ -53,7 +53,7 @@ The entire documentation lives in the `docs/` folder of this repository.
     This checks for broken links, formatting issues, and common Markdown errors.
 
     ```bash
-    npm run md:lint-fix
+    npm run md:lint:fix
     ```
 
    This task should result without errors.
