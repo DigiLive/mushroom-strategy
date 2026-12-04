@@ -38,9 +38,9 @@ strategy:
         type: custom:mushroom-fan-card
         icon: mdi:fan
       sensor.temperature:
-          name:
-            - type: area
-            - type: entity
+        name:
+          - type: area
+          - type: entity
       remote.harmony_hub_wk:
         hidden: true
       077ba0492c9bb3b3134f1f3a626a: # this is a device id

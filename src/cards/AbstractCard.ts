@@ -1,17 +1,9 @@
 import { CustomCardConfig, StrategyCardConfig } from '../types/strategy/strategy-cards';
 import { isEntityRegistryEntry, isSupportedDomain, RegistryEntry } from '../types/strategy/strategy-generics';
 
-
-
 import { logMessage, lvlFatal } from '../utilities/debug';
 
-
-
 import { Registry } from '../Registry';
-
-
-
-
 
 /**
  * Abstract Card Class

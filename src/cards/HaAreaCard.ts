@@ -1,25 +1,15 @@
-;
 // noinspection JSUnusedGlobalSymbols Class is dynamically imported.
 
 import { AreaCardConfig } from '@digilive/home-assistant-frontend-types';
 
-
-
 import { CustomCardConfig } from '../types/strategy/strategy-cards';
 import { StrategyArea } from '../types/strategy/strategy-generics';
 
-
-
 import { localize } from '../utilities/localize';
-
-
 
 import { Registry } from '../Registry';
 
-
-
 import AbstractCard from './AbstractCard';
-
 
 /**
  * Home Assistant Area Card Class
