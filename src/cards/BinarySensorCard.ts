@@ -31,7 +31,7 @@ class BinarySensorCard extends AbstractCard<EntityCardConfig> {
   protected override getDefaultConfig(): Partial<EntityCardConfig> {
     return {
       type: 'custom:mushroom-entity-card',
-      icon: 'mdi:power-cycle',
+      icon: undefined,
       icon_color: 'green',
     };
   }

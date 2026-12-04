@@ -35,7 +35,7 @@ class SensorCard extends AbstractCard<SensorCardConfig> {
     return {
       type: 'custom:mini-graph-card',
       animate: true,
-      icon: 'mdi:information',
+      icon: undefined,
       line_color: 'green',
     };
   }

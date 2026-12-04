@@ -56,7 +56,7 @@ class AreaCard extends AbstractCard<TemplateCardConfig> {
     return {
       type: 'custom:mushroom-template-card',
       primary: undefined,
-      icon: 'mdi:floor-plan',
+      icon: undefined,
       icon_color: 'blue',
       tap_action: { action: 'navigate', navigation_path: '' },
       hold_action: { action: 'none' },
