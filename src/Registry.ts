@@ -5,7 +5,7 @@ import {
   HomeAssistant,
 } from '@digilive/home-assistant-frontend-types';
 import deepmerge from 'deepmerge';
-import { HassEntityStates } from 'home-assistant-js-websocket';
+import { HassEntities } from 'home-assistant-js-websocket';
 
 import { CustomCardConfig } from './types/strategy/strategy-cards';
 import {
@@ -54,7 +54,7 @@ class Registry {
   }
 
   /** Home Assistant's State registry. */
-  static get hassStates(): HassEntityStates {
+  static get hassStates(): HassEntities {
     return Registry._hass.states;
   }
 
