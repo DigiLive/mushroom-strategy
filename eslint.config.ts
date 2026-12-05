@@ -10,16 +10,16 @@ import tseslint from 'typescript-eslint';
  * Applying names to blocks for better transparency in the inspector.
  */
 export default defineConfig(
-  globalIgnores(['dist/', 'node_modules/', 'src/types/homeassistant/', 'src/types/lovelace-mushroom/']),
+  globalIgnores(['.venv/', 'dist/', 'node_modules/']),
 
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
 
   {
     name: 'main-project-rules',
-    files: ['**/*.{js,mjs,cjs,ts}'],
+    files: ['**/*.{js,mjs,cjs,ts,mts}'],
     languageOptions: {
-      ecmaVersion: 2020,
+      ecmaVersion: 2022,
       sourceType: 'module',
       parser: tseslint.parser,
       parserOptions: {
@@ -41,17 +41,7 @@ export default defineConfig(
       'no-unused-vars': 'off',
     },
   },
-  {
-    name: 'config-overrides',
-    // Add the eslint config file here to prevent the "parserOptions.project" error
-    files: ['webpack.config.ts', 'webpack.dev.config.ts', 'eslint.config.mjs'],
-    languageOptions: {
-      parserOptions: {
-        project: null,
-      },
-    },
-    extends: [tseslint.configs.disableTypeChecked],
-  },
+
   {
     name: 'prettier-final-override',
     plugins: {

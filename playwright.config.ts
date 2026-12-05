@@ -1,14 +1,8 @@
 import fs from 'fs';
 import path from 'path';
 
-
-
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
-
-
-
-
 
 const envPath = path.resolve(__dirname, '.env.test');
 
