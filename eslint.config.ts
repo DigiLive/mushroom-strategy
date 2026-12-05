@@ -1,25 +1,29 @@
 import js from '@eslint/js';
 import prettierConfig from 'eslint-config-prettier';
+import jsdoc from 'eslint-plugin-jsdoc';
 import prettierPlugin from 'eslint-plugin-prettier';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import tseslint from 'typescript-eslint';
 
+
+
+
+
 /**
- * ESLint configuration file.
- * Following Flat Config standards for ESLint v10.
- * Applying names to blocks for better transparency in the inspector.
+ * ESLint configuration file. Following Flat Config standards for ESLint v10. Applying names to blocks for better
+ * transparency in the inspector.
  */
 export default defineConfig(
-  globalIgnores(['dist/', 'node_modules/', 'src/types/homeassistant/', 'src/types/lovelace-mushroom/']),
+  globalIgnores(['.venv/', 'dist/', 'node_modules/']),
 
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
 
   {
     name: 'main-project-rules',
-    files: ['**/*.{js,mjs,cjs,ts}'],
+    files: ['**/*.{js,mjs,cjs,ts,mts}'],
     languageOptions: {
-      ecmaVersion: 2020,
+      ecmaVersion: 2022,
       sourceType: 'module',
       parser: tseslint.parser,
       parserOptions: {
@@ -41,17 +45,24 @@ export default defineConfig(
       'no-unused-vars': 'off',
     },
   },
+
   {
-    name: 'config-overrides',
-    // Add the eslint config file here to prevent the "parserOptions.project" error
-    files: ['webpack.config.ts', 'webpack.dev.config.ts', 'eslint.config.mjs'],
-    languageOptions: {
-      parserOptions: {
-        project: null,
+    name: 'tsdoc-rules',
+    files: ['**/*.{ts,mts}'],
+    extends: [jsdoc.configs['flat/recommended-tsdoc']],
+    settings: {
+      jsdoc: {
+        tagNamePreference: {
+          template: 'typeParam',
+        },
       },
     },
-    extends: [tseslint.configs.disableTypeChecked],
+    rules: {
+      'jsdoc/tag-lines': ['warn', 'any', { startLines: 1, endLines: 0 }],
+      'jsdoc/require-hyphen-before-param-description': ['warn', 'always'],
+    },
   },
+
   {
     name: 'prettier-final-override',
     plugins: {
@@ -60,6 +71,16 @@ export default defineConfig(
     rules: {
       ...prettierConfig.rules,
       'prettier/prettier': 'error',
+      'max-len': [
+        'warn',
+        {
+          code: 120,
+          comments: 120,
+          ignoreUrls: true,
+          ignoreStrings: true,
+          ignoreTemplateLiterals: true,
+        },
+      ],
     },
   }
 );
