@@ -1,8 +1,18 @@
 # Don't add directory /dist/ to .gitignore, as it is used by the build script
 
 # Node.js
-/node_modules/
+node_modules/
+
+# Python
+.venv/
+venv/
+__pycache__/
 
 # Documentation
-/site/
+site/
 .mike/
+
+# Test Data
+.env.test
+playwright-report/
+test-results/
