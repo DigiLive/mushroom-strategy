@@ -1,18 +1,14 @@
-import fs from 'fs';
-import path from 'path';
-
-
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 
 import { defineConfig, devices } from '@playwright/test';
 import dotenv from 'dotenv';
 
+/* global __dirname */
 
+const envPath = resolve(__dirname, '.env.test');
 
-
-
-const envPath = path.resolve(__dirname, '.env.test');
-
-if (!process.env.CI && !fs.existsSync(envPath)) {
+if (!process.env.CI && !existsSync(envPath)) {
   throw new Error(`Missing required .env.test file at ${envPath}`);
 }
 
@@ -26,20 +22,20 @@ export default defineConfig({
   workers: 1,
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
-    baseURL: process.env.HA_BASE_URL || 'http://localhost:8123',
+    baseURL: process.env.HA_BASE_URL ?? 'http://localhost:8123',
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
   },
   projects: [
     {
       name: 'setup',
-      testMatch: /auth\.setup\.ts/,
+      testMatch: /auth\.setup\.ts$/,
     },
     {
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        storageState: path.resolve(__dirname, 'tests/e2e/.auth/user.json'),
+        storageState: resolve(__dirname, 'tests/e2e/.auth/user.json'),
       },
       dependencies: ['setup'],
     },

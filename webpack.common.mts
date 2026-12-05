@@ -1,24 +1,29 @@
-// noinspection JSUnusedGlobalSymbols
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-import path from 'path';
 import webpack from 'webpack';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
 const config: webpack.Configuration = {
-  mode: 'production',
   entry: './src/mushroom-strategy.ts',
   output: {
-    clean: true,
     filename: 'mushroom-strategy.js',
     path: path.resolve(__dirname, 'dist'),
   },
   resolve: {
-    extensions: ['.ts', '.js'],
+    extensions: ['.ts', '...'],
   },
   module: {
     rules: [
       {
         test: /\.ts$/,
-        use: 'ts-loader',
+        use: {
+          loader: 'ts-loader',
+          options: {
+            configFile: 'tsconfig.app.json',
+          },
+        },
         exclude: /node_modules/,
       },
     ],
