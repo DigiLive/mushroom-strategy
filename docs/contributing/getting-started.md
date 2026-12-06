@@ -33,9 +33,18 @@ To make and preview your changes, you'll need to set up a development environmen
     ```
 
 4. **Install Python Documentation Tools**:
+   If you contribute to the documentation, you'll need to install MkDocs and its dependencies.
    Navigate to the root of the cloned project (where `mkdocs.yml` is located) and install MkDocs along with the
-   necessary themes and plugins:
+   necessary themes, extensions, and versioning tools:
 
     ```bash
-    pip install mkdocs mkdocs-material mkdocs-material-extensions
+    pip install -r requirements.txt
     ```
+
+    When using any of these tools, make sure you have activated the correct Python environment (e.g., virtualenv, conda)
+    if you are using one.
+
+5. **End-to-End Testing**:
+   If you contribute to the source code, you may want to run the end-to-end tests to ensure your changes don't break
+   existing functionality.<br>
+   See the [Testing Guide](end-to-end-testing.md) for more details on how to set up and run the tests.

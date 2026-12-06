@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/DavidAnson/markdownlint-cli2/main/schema/markdownlint-cli2-config-schema.json",
+  "globs": [
+    "**/*.md"
+  ],
+  "ignores": [
+    "node_modules/**",
+    "dist/**",
+    ".venv/**",
+    "playwright-report/**",
+    "test-results/**"
+  ],
+  "config": {
+    "default": true,
+    "MD004": {
+      "style": "dash"
+    },
+    "MD013": {
+      "line_length": 120,
+      "code_block_line_length": 120,
+      "heading_line_length": 80,
+      "tables": false
+    },
+    "MD024": {
+      "siblings_only": true
+    },
+    "MD033": {
+      "allowed_elements": [
+        "br",
+        "summary",
+        "details"
+      ]
+    },
+    "MD040": false,
+    "MD046": false
+  }
+}

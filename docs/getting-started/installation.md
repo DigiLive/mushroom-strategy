@@ -36,7 +36,7 @@ If you meet all the prerequisites, click the badge below to install the strategy
 Please install the strategy with HACS as described above.<br>
 If you require testing a custom build for debug purposes, follow these steps:
 
-1. Build the strategy with `npm build` or `npm build-dev`.
+1. Build the strategy with `npm build` or `npm build:dev`.
 2. Copy the build file(s) to folder `<your-hass-directory>/www/community/mushroom-strategy`.
 3. If file `mushroom-strategy.js.gz` exists in that folder, rename or delete it.
 
