@@ -124,51 +124,6 @@
               },
               "cards": [
                 {
-                  "type": "custom:mushroom-person-card",
-                  "icon": "mdi:help-circle",
-                  "layout": "vertical",
-                  "primary_info": "none",
-                  "secondary_info": "none",
-                  "icon_type": "entity-picture",
-                  "entity": "person.digilive"
-                }
-              ]
-            }
-          ],
-          "visibility": [
-            {
-              "condition": "screen",
-              "media_query": "(max-width: 1343px)"
-            }
-          ]
-        },
-        {
-          "type": "grid",
-          "cards": [
-            {
-              "type": "vertical-stack",
-              "grid_options": {
-                "columns": "full"
-              },
-              "cards": [
-                {
-                  "type": "custom:mushroom-person-card",
-                  "icon": "mdi:help-circle",
-                  "layout": "vertical",
-                  "primary_info": "none",
-                  "secondary_info": "none",
-                  "icon_type": "entity-picture",
-                  "entity": "person.digilive"
-                }
-              ]
-            },
-            {
-              "type": "vertical-stack",
-              "grid_options": {
-                "columns": "full"
-              },
-              "cards": [
-                {
                   "type": "horizontal-stack",
                   "cards": [
                     {

@@ -67,11 +67,11 @@ function isStrategyErrorCard(card: unknown): card is LovelaceCardConfig & { cont
  * @param page - Playwright page used to access Home Assistant.
  * @param haUrl - Base URL of the Home Assistant instance.
  * @param dashboardPath - URL path of the dashboard to inspect.
- * @returns The expanded and normalized Lovelace configuration.
- * @throws If the dashboard panel cannot be found.
- * @throws If strategy generation does not complete within 30 seconds.
- * @throws If the generated configuration is invalid.
- * @throws If Home Assistant reports a strategy generation error.
+ * @returns The generated Lovelace configuration.
+ * @throws {Error} If the dashboard panel cannot be found.
+ * @throws {Error} If strategy generation does not complete within 30 seconds.
+ * @throws {Error} If the generated configuration is invalid.
+ * @throws {Error} If Home Assistant reports a strategy generation error.
  */
 export async function getGeneratedDashboardConfig(
   page: Page,

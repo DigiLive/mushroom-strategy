@@ -10,8 +10,6 @@ const authFile = path.resolve(__dirname, '.auth/user.json');
 /**
  * Writes Playwright storage state seeded with `hassTokens` from `HA_TOKEN` so browser tests authenticate without
  * triggering a UI login or creating new tokens.
- *
- * @returns {void} Writes storage state synchronously to disk.
  */
 setup('authenticate with Home Assistant', () => {
   const { haUrl, haToken } = resolveTestEnv();

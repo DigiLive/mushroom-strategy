@@ -1,12 +1,14 @@
 import { expect, test } from '@playwright/test';
 
-import { RegistryContext } from '../types/home-assistant';
+import type { RegistryContext } from '../types/home-assistant';
 import type { RunOptionCaseParams } from '../types/test-cases';
 
 import { OPTION_CASES } from '../cases/option.cases';
+import { normalizeDashboardConfig } from '../helpers/dashboard-normalization';
 import { resolveTestEnv } from '../helpers/environment';
 import { getGeneratedDashboardConfig } from '../helpers/generated-dashboard';
 import { HomeAssistantWsClient } from '../helpers/ha-ws';
+import { installJsonValueRestoration } from '../helpers/special-value-serialization';
 
 /**
  * Returns the initialized Home Assistant WebSocket client and registry data.
@@ -14,7 +16,7 @@ import { HomeAssistantWsClient } from '../helpers/ha-ws';
  * @param wsClient - Active WebSocket client created in `beforeAll`.
  * @param registries - Loaded Home Assistant registry collections from `beforeAll`.
  * @returns Initialized client and registry context for test execution.
- * @throws Error When `beforeAll` did not complete initialization.
+ * @throws {Error} When `beforeAll` did not complete initialization.
  */
 function getInitializedContext(
   wsClient: HomeAssistantWsClient | null,
@@ -39,13 +41,16 @@ async function runOptionCase(parameters: RunOptionCaseParams): Promise<void> {
   const { page, wsClient, registries, optionCase, haUrl, dashboardPath } = parameters;
 
   await wsClient.saveStrategyOptions(dashboardPath, optionCase.options);
+  await installJsonValueRestoration(page);
 
   const config = await getGeneratedDashboardConfig(page, haUrl, dashboardPath);
 
   expect(config.views.length).toBeGreaterThan(0);
 
   if (optionCase.snapshot) {
-    expect(JSON.stringify(config, null, 2)).toMatchSnapshot(optionCase.snapshot);
+    const snapshotConfig = normalizeDashboardConfig(config);
+    // await page.pause();
+    expect(JSON.stringify(snapshotConfig, null, 2)).toMatchSnapshot(`${optionCase.snapshot}.json`);
   }
 
   await optionCase.assertConfig?.(config, registries);
@@ -60,8 +65,8 @@ test.describe('mushroom-strategy options', () => {
   let registries: RegistryContext | null = null;
 
   /**
-   * Connects to Home Assistant over WebSocket, backs up the existing dashboard
-   * configuration, and loads the registries before running tests.
+   * Connects to Home Assistant over WebSocket, backs up the existing dashboard  configuration, and loads the registries
+   * before running tests.
    *
    * @returns Promise that resolves when setup and registry loading complete.
    */
