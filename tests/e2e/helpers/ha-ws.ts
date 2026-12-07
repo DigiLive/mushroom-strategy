@@ -1,4 +1,9 @@
-import { AreaRegistryEntry, DeviceRegistryEntry, EntityRegistryEntry } from '@digilive/home-assistant-frontend-types';
+import {
+  AreaRegistryEntry,
+  DeviceRegistryEntry,
+  EntityRegistryEntry,
+  FloorRegistryEntry,
+} from '@digilive/home-assistant-frontend-types';
 import {
   Connection,
   createConnection,
@@ -22,11 +27,11 @@ if (typeof globalThis.WebSocket === 'undefined') {
 /**
  * Formats connection errors raised by `home-assistant-js-websocket` into readable messages.
  *
- * @param err Error or numeric error code thrown by `createConnection`.
+ * @param error - Error or numeric error code thrown by `createConnection`.
  * @returns Descriptive error instance.
  */
-function toConnectionError(err: unknown): Error {
-  switch (err) {
+function toConnectionError(error: unknown): Error {
+  switch (error) {
     case ERR_INVALID_AUTH:
       return new Error('Home Assistant WS auth failed: invalid long-lived access token');
     case ERR_CANNOT_CONNECT:
@@ -38,7 +43,7 @@ function toConnectionError(err: unknown): Error {
     case ERR_INVALID_HTTPS_TO_HTTP:
       return new Error('Cannot connect from HTTPS context to insecure HTTP Home Assistant URL');
     default:
-      return err instanceof Error ? err : new Error(`Home Assistant WS connection error: ${String(err)}`);
+      return error instanceof Error ? error : new Error(`Home Assistant WS connection error: ${String(error)}`);
   }
 }
 
@@ -56,8 +61,8 @@ export class HomeAssistantWsClient {
   /**
    * Initializes a new Home Assistant WebSocket client instance.
    *
-   * @param baseUrl Base HTTP or HTTPS URL of the Home Assistant instance.
-   * @param token Administrator Long-Lived Access Token used to authenticate the WebSocket session.
+   * @param baseUrl - Base HTTP or HTTPS URL of the Home Assistant instance.
+   * @param token - Administrator Long-Lived Access Token used to authenticate the WebSocket session.
    */
   constructor(
     baseUrl: string,
@@ -70,8 +75,9 @@ export class HomeAssistantWsClient {
   /**
    * Ensures a Home Assistant Lovelace dashboard URL path is non-empty.
    *
-   * @param urlPath Dashboard URL slug to validate.
-   * @throws Error When `urlPath` is empty or whitespace-only.
+   * @param urlPath - Dashboard URL slug to validate.
+   *
+   * @throws {Error} When `urlPath` is empty or whitespace-only.
    */
   private assertValidUrlPath(urlPath: string): void {
     // Reject blank dashboard URL paths before sending Lovelace WebSocket commands.
@@ -87,7 +93,7 @@ export class HomeAssistantWsClient {
    * immediately instead of retrying in the background.
    *
    * @returns Authenticated `Connection` instance.
-   * @throws Error When authentication or initial connection fails.
+   * @throws {Error} When authentication or initial connection fails.
    */
   async connect(): Promise<Connection> {
     if (this.connection) {
@@ -130,9 +136,9 @@ export class HomeAssistantWsClient {
   /**
    * Sends a WebSocket command to Home Assistant and waits for its result payload.
    *
-   * @template T Expected result payload returned by the WebSocket command.
-   * @param type WebSocket command name (for example, `lovelace/config/save`).
-   * @param payload Additional command fields merged into the message payload.
+   * @typeParam T - Expected result payload returned by the WebSocket command.
+   * @param type - WebSocket command name (for example, `lovelace/config/save`).
+   * @param payload - Additional command fields merged into the message payload.
    * @returns Resolves to the typed command result.
    */
   async call<T>(type: string, payload: Record<string, unknown> = {}): Promise<T> {
@@ -143,7 +149,7 @@ export class HomeAssistantWsClient {
   /**
    * Retrieves the stored Lovelace configuration for a dashboard URL path.
    *
-   * @param urlPath Dashboard URL slug (for example, `dashboard-mushroom`).
+   * @param urlPath - Dashboard URL slug (for example, `dashboard-mushroom`).
    * @returns Dashboard configuration returned by `lovelace/config`.
    */
   async getDashboardConfig(urlPath: string): Promise<unknown> {
@@ -155,8 +161,8 @@ export class HomeAssistantWsClient {
   /**
    * Persists a Lovelace dashboard configuration to Home Assistant over WebSocket.
    *
-   * @param urlPath Dashboard URL slug (for example, `dashboard-mushroom`).
-   * @param config Lovelace configuration payload to write to Home Assistant.
+   * @param urlPath - Dashboard URL slug (for example, `dashboard-mushroom`).
+   * @param config - Lovelace configuration payload to write to Home Assistant.
    * @returns Resolves once `lovelace/config/save` succeeds.
    */
   async saveDashboardConfig(urlPath: string, config: unknown): Promise<void> {
@@ -171,8 +177,8 @@ export class HomeAssistantWsClient {
   /**
    * Saves a `custom:mushroom-strategy` dashboard configuration for the specified URL path.
    *
-   * @param urlPath Dashboard URL slug (for example, `dashboard-mushroom`).
-   * @param options Strategy options object to store under `strategy.options`.
+   * @param urlPath - Dashboard URL slug (for example, `dashboard-mushroom`).
+   * @param options - Strategy options object to store under `strategy.options`.
    * @returns Resolves once `lovelace/config/save` succeeds.
    */
   async saveStrategyOptions(urlPath: string, options: Record<string, unknown> = {}): Promise<void> {
@@ -187,23 +193,23 @@ export class HomeAssistantWsClient {
   }
 
   /**
-   * Fetches area, device, and entity registries in parallel from Home Assistant.
+   * Retrieves the Home Assistant registries.
    *
-   * @returns Registry collections.
+   * @returns The registered floors, areas, devices, and entities.
    */
   async getRegistries(): Promise<RegistryContext> {
-    const [areas, devices, entities] = await Promise.all([
+    const [floors, areas, devices, entities] = await Promise.all([
+      this.call<FloorRegistryEntry[]>('config/floor_registry/list'),
       this.call<AreaRegistryEntry[]>('config/area_registry/list'),
       this.call<DeviceRegistryEntry[]>('config/device_registry/list'),
       this.call<EntityRegistryEntry[]>('config/entity_registry/list'),
     ]);
-    return { areas, devices, entities };
+
+    return { floors, areas, devices, entities };
   }
 
   /**
    * Closes the active WebSocket connection if one is open.
-   *
-   * @returns Nothing.
    */
   close(): void {
     const conn = this.connection;

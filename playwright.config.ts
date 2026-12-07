@@ -1,18 +1,12 @@
-import { existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { defineConfig, devices } from '@playwright/test';
-import dotenv from 'dotenv';
+
+import { loadTestEnv } from './tests/e2e/helpers/environment.ts';
 
 /* global __dirname */
 
-const envPath = resolve(__dirname, '.env.test');
-
-if (!process.env.CI && !existsSync(envPath)) {
-  throw new Error(`Missing required .env.test file at ${envPath}`);
-}
-
-dotenv.config({ path: envPath });
+loadTestEnv();
 
 export default defineConfig({
   testDir: './tests/e2e',

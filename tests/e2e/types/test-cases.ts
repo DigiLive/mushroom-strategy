@@ -38,7 +38,7 @@ export type AssertConfigCallback = (config: LovelaceConfig, registries: Registry
  *
  * @property strategy - Strategy block defining the custom strategy type and options.
  * @property strategy.type - Custom Lovelace strategy identifier.
- * @property strategy.options - Optional strategy configuration keys under test.
+ * @property strategy.options - Strategy configuration keys under test.
  */
 export interface StrategyConfig {
   strategy: {
@@ -54,8 +54,8 @@ export interface StrategyConfig {
  * @property name - Human-readable name displayed in Playwright test reports.
  * @property viewPath - Target dashboard view path to evaluate (e.g. `'home'`, `'lights'`).
  * @property options - Strategy configuration options saved to the Home Assistant dashboard before generation.
- * @property snapshot - Optional snapshot identifier (without `.json` extension) asserted against `{testDir}/snapshots/{snapshot}.json`.
- * @property assertConfig - Optional custom assertion callback executed after snapshot verification.
+ * @property snapshot - Snapshot identifier (without extension) asserted against `{testDir}/snapshots/{snapshot}.json`.
+ * @property assertConfig - Custom assertion callback executed after snapshot verification.
  */
 export interface StrategyOptionCase {
   name: string;
