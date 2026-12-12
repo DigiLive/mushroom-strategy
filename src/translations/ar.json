@@ -1,0 +1,83 @@
+{
+  "camera": {
+    "all_cameras": "كل الكاميرات",
+    "cameras": "الكاميرات"
+  },
+  "climate": {
+    "all_climates": "كل أجهزة التكييف",
+    "climates": "أجهزة التكييف"
+  },
+  "cover": {
+    "all_covers": "كل الستائر",
+    "covers": "الستائر"
+  },
+  "fan": {
+    "all_fans": "كل المراوح",
+    "fans": "المراوح"
+  },
+  "generic": {
+    "all": "الكل",
+    "areas": "المناطق",
+    "busy": "مشغول",
+    "good_afternoon": "طاب مساؤك",
+    "good_evening": "مساء الخير",
+    "good_morning": "صباح الخير",
+    "hello": "مرحبًا",
+    "home": "المنزل",
+    "miscellaneous": "متفرقات",
+    "numbers": "الأرقام",
+    "off": "متوقف",
+    "on": "يعمل",
+    "open": "مفتوح",
+    "ordering_position": "ترتيب العرض",
+    "unavailable": "غير متاح",
+    "unclosed": "غير مغلق",
+    "undisclosed": "أخرى",
+    "unknown": "غير معروف"
+  },
+  "input_select": {
+    "input_selects": "قوائم الاختيار"
+  },
+  "light": {
+    "all_lights": "كل الأضواء",
+    "lights": "الأضواء"
+  },
+  "lock": {
+    "all_locks": "كل الأقفال",
+    "locked": "مقفل",
+    "locks": "الأقفال",
+    "unlocked": "غير مقفل"
+  },
+  "media_player": {
+    "media_players": "مشغّلات الوسائط"
+  },
+  "scene": {
+    "scenes": "المشاهد"
+  },
+  "select": {
+    "selects": "الاختيارات"
+  },
+  "sensor": {
+    "binary_sensors": "المستشعرات الثنائية",
+    "sensors": "المستشعرات"
+  },
+  "switch": {
+    "all_switches": "كل المفاتيح",
+    "badge_confirmation": "تحذير: سيؤدي هذا الإجراء إلى إيقاف كل المفاتيح. هل أنت متأكد أنك تريد المتابعة؟",
+    "switches": "المفاتيح"
+  },
+  "vacuum": {
+    "all_vacuums": "كل المكانس الكهربائية",
+    "vacuums": "المكانس الكهربائية"
+  },
+  "valve": {
+    "all_valves": "كل الصمامات",
+    "valves": "الصمامات",
+    "open": "مفتوح",
+    "opening": "جارٍ الفتح",
+    "closed": "مغلق",
+    "closing": "جارٍ الإغلاق",
+    "stopped": "متوقف",
+    "unclosed": "غير مغلق"
+  }
+}
