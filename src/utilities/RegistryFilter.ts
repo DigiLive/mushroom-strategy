@@ -283,6 +283,7 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
       const id = entry[this.entryIdentifier] as keyof StrategyConfig['card_options'];
       const typeConfiguration =
         this.entryIdentifier === 'area_id' ? Registry.strategyOptions.areas : Registry.strategyOptions.card_options;
+      // FIXME: const typeConfiguration must be checked for a null value.
       const configuration = { ...typeConfiguration['_'], ...typeConfiguration[id] };
 
       const isHiddenByConfiguration = 'hidden' in configuration && configuration.hidden === true;
