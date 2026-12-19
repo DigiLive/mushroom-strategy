@@ -46,7 +46,8 @@ const config: Config = {
 /**
  * Load the configured plugins when they are available.
  *
- * The configuration remains usable in environments where plugins cannot be resolved, such as isolated CI analysis environments.
+ * The configuration remains usable in environments where plugins cannot be resolved, such as isolated CI analysis
+ * environments.
  */
 try {
   await Promise.all(plugins.map((plugin) => import(plugin)));
