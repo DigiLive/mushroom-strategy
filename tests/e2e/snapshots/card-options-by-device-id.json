@@ -9,7 +9,7 @@
         "badges_position": "top",
         "layout": "center"
       },
-      "title": "Home: -Infinity",
+      "title": "Home",
       "path": "home",
       "order": null,
       "hidden": false,
@@ -17,7 +17,10 @@
         {
           "type": "entity",
           "entity": "weather.demo_weather_north",
-          "state_content": ["state", "temperature"]
+          "state_content": [
+            "state",
+            "temperature"
+          ]
         },
         {
           "type": "custom:mushroom-template-badge",
@@ -91,7 +94,10 @@
             },
             "perform_action": "switch.turn_off",
             "target": {
-              "entity_id": ["switch.ac", "switch.decorative_lights"]
+              "entity_id": [
+                "switch.ac",
+                "switch.decorative_lights"
+              ]
             }
           },
           "hold_action": {
@@ -146,8 +152,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 10"
+                      }
                     },
                     {
                       "type": "custom:mushroom-template-card",
@@ -160,8 +165,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 20"
+                      }
                     }
                   ]
                 },
@@ -179,8 +183,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 30"
+                      }
                     },
                     {
                       "type": "custom:mushroom-template-card",
@@ -193,8 +196,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 40"
+                      }
                     }
                   ]
                 },
@@ -212,8 +214,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 50"
+                      }
                     },
                     {
                       "type": "custom:mushroom-template-card",
@@ -226,8 +227,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 60"
+                      }
                     }
                   ]
                 },
@@ -245,8 +245,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 70"
+                      }
                     },
                     {
                       "type": "custom:mushroom-template-card",
@@ -259,8 +258,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 80"
+                      }
                     }
                   ]
                 },
@@ -278,8 +276,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 90"
+                      }
                     },
                     {
                       "type": "custom:mushroom-template-card",
@@ -292,8 +289,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 100"
+                      }
                     }
                   ]
                 },
@@ -311,8 +307,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 110"
+                      }
                     },
                     {
                       "type": "custom:mushroom-template-card",
@@ -325,8 +320,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 130"
+                      }
                     }
                   ]
                 },
@@ -346,8 +340,7 @@
                         "action": "none"
                       },
                       "name": "Other",
-                      "order": null,
-                      "secondary": "Ordering position: Infinity"
+                      "order": null
                     }
                   ]
                 }
@@ -393,8 +386,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 10"
+                      }
                     },
                     {
                       "type": "custom:mushroom-template-card",
@@ -407,8 +399,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 20"
+                      }
                     }
                   ]
                 },
@@ -426,8 +417,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 30"
+                      }
                     },
                     {
                       "type": "custom:mushroom-template-card",
@@ -440,8 +430,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 40"
+                      }
                     }
                   ]
                 },
@@ -459,8 +448,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 50"
+                      }
                     },
                     {
                       "type": "custom:mushroom-template-card",
@@ -473,8 +461,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 60"
+                      }
                     }
                   ]
                 },
@@ -492,8 +479,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 70"
+                      }
                     },
                     {
                       "type": "custom:mushroom-template-card",
@@ -506,8 +492,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 80"
+                      }
                     }
                   ]
                 },
@@ -525,8 +510,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 90"
+                      }
                     },
                     {
                       "type": "custom:mushroom-template-card",
@@ -539,8 +523,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 100"
+                      }
                     }
                   ]
                 },
@@ -558,8 +541,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 110"
+                      }
                     },
                     {
                       "type": "custom:mushroom-template-card",
@@ -572,8 +554,7 @@
                       },
                       "hold_action": {
                         "action": "none"
-                      },
-                      "secondary": "Ordering position: 130"
+                      }
                     }
                   ]
                 },
@@ -593,8 +574,7 @@
                         "action": "none"
                       },
                       "name": "Other",
-                      "order": null,
-                      "secondary": "Ordering position: Infinity"
+                      "order": null
                     }
                   ]
                 }
@@ -608,13 +588,12 @@
             }
           ]
         }
-      ],
-      "show_icon_and_title": true
+      ]
     },
     {
       "icon": "mdi:lightbulb-group",
       "subview": false,
-      "title": "Lights: 10",
+      "title": "Lights",
       "path": "lights",
       "headerCardConfiguration": {
         "iconOn": "mdi:lightbulb",
@@ -691,8 +670,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Hall",
-                  "subtitle": "Ordering position: 60"
+                  "title": "Hall"
                 },
                 {
                   "type": "horizontal-stack",
@@ -706,7 +684,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_off",
                         "target": {
-                          "entity_id": ["light.entrance_color_white_lights"]
+                          "entity_id": [
+                            "light.entrance_color_white_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -720,7 +700,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_on",
                         "target": {
-                          "entity_id": ["light.entrance_color_white_lights"]
+                          "entity_id": [
+                            "light.entrance_color_white_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -731,6 +713,7 @@
             },
             {
               "type": "custom:mushroom-light-card",
+              "icon": "mdi:flask",
               "show_brightness_control": true,
               "show_color_control": true,
               "show_color_temp_control": true,
@@ -742,7 +725,11 @@
                   "entity_id": "light.entrance_color_white_lights"
                 },
                 "data": {
-                  "rgb_color": [255, 255, 255]
+                  "rgb_color": [
+                    255,
+                    255,
+                    255
+                  ]
                 }
               },
               "entity": "light.entrance_color_white_lights"
@@ -757,8 +744,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Kitchen",
-                  "subtitle": "Ordering position: 70"
+                  "title": "Kitchen"
                 },
                 {
                   "type": "horizontal-stack",
@@ -772,7 +758,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_off",
                         "target": {
-                          "entity_id": ["light.kitchen_lights"]
+                          "entity_id": [
+                            "light.kitchen_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -786,7 +774,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_on",
                         "target": {
-                          "entity_id": ["light.kitchen_lights"]
+                          "entity_id": [
+                            "light.kitchen_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -808,7 +798,11 @@
                   "entity_id": "light.kitchen_lights"
                 },
                 "data": {
-                  "rgb_color": [255, 255, 255]
+                  "rgb_color": [
+                    255,
+                    255,
+                    255
+                  ]
                 }
               },
               "entity": "light.kitchen_lights"
@@ -823,8 +817,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Living Room",
-                  "subtitle": "Ordering position: 90"
+                  "title": "Living Room"
                 },
                 {
                   "type": "horizontal-stack",
@@ -838,7 +831,10 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_off",
                         "target": {
-                          "entity_id": ["light.ceiling_lights", "light.living_room_rgbww_lights"]
+                          "entity_id": [
+                            "light.ceiling_lights",
+                            "light.living_room_rgbww_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -852,7 +848,10 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_on",
                         "target": {
-                          "entity_id": ["light.ceiling_lights", "light.living_room_rgbww_lights"]
+                          "entity_id": [
+                            "light.ceiling_lights",
+                            "light.living_room_rgbww_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -877,7 +876,11 @@
                       "entity_id": "light.ceiling_lights"
                     },
                     "data": {
-                      "rgb_color": [255, 255, 255]
+                      "rgb_color": [
+                        255,
+                        255,
+                        255
+                      ]
                     }
                   },
                   "entity": "light.ceiling_lights"
@@ -900,7 +903,11 @@
                       "entity_id": "light.living_room_rgbww_lights"
                     },
                     "data": {
-                      "rgb_color": [255, 255, 255]
+                      "rgb_color": [
+                        255,
+                        255,
+                        255
+                      ]
                     }
                   },
                   "entity": "light.living_room_rgbww_lights"
@@ -917,8 +924,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Master Bedroom",
-                  "subtitle": "Ordering position: 100"
+                  "title": "Master Bedroom"
                 },
                 {
                   "type": "horizontal-stack",
@@ -932,7 +938,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_off",
                         "target": {
-                          "entity_id": ["light.bed_light"]
+                          "entity_id": [
+                            "light.bed_light"
+                          ]
                         },
                         "data": {}
                       }
@@ -946,7 +954,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_on",
                         "target": {
-                          "entity_id": ["light.bed_light"]
+                          "entity_id": [
+                            "light.bed_light"
+                          ]
                         },
                         "data": {}
                       }
@@ -968,7 +978,11 @@
                   "entity_id": "light.bed_light"
                 },
                 "data": {
-                  "rgb_color": [255, 255, 255]
+                  "rgb_color": [
+                    255,
+                    255,
+                    255
+                  ]
                 }
               },
               "entity": "light.bed_light"
@@ -983,8 +997,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Office",
-                  "subtitle": "Ordering position: 110"
+                  "title": "Office"
                 },
                 {
                   "type": "horizontal-stack",
@@ -998,7 +1011,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_off",
                         "target": {
-                          "entity_id": ["light.office_rgbw_lights"]
+                          "entity_id": [
+                            "light.office_rgbw_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -1012,7 +1027,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_on",
                         "target": {
-                          "entity_id": ["light.office_rgbw_lights"]
+                          "entity_id": [
+                            "light.office_rgbw_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -1034,20 +1051,23 @@
                   "entity_id": "light.office_rgbw_lights"
                 },
                 "data": {
-                  "rgb_color": [255, 255, 255]
+                  "rgb_color": [
+                    255,
+                    255,
+                    255
+                  ]
                 }
               },
               "entity": "light.office_rgbw_lights"
             }
           ]
         }
-      ],
-      "show_icon_and_title": true
+      ]
     },
     {
       "icon": "mdi:fan",
       "subview": false,
-      "title": "Fans: 20",
+      "title": "Fans",
       "path": "fans",
       "headerCardConfiguration": {
         "iconOn": "mdi:fan",
@@ -1122,8 +1142,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Other",
-                  "subtitle": "Ordering position: Infinity"
+                  "title": "Other"
                 },
                 {
                   "type": "horizontal-stack",
@@ -1234,13 +1253,12 @@
             }
           ]
         }
-      ],
-      "show_icon_and_title": true
+      ]
     },
     {
       "icon": "mdi:window-open",
       "subview": false,
-      "title": "Covers: 30",
+      "title": "Covers",
       "path": "covers",
       "headerCardConfiguration": {
         "iconOn": "mdi:arrow-up",
@@ -1315,8 +1333,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Backyard",
-                  "subtitle": "Ordering position: 20"
+                  "title": "Backyard"
                 },
                 {
                   "type": "horizontal-stack",
@@ -1330,7 +1347,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.close_cover",
                         "target": {
-                          "entity_id": ["cover.pergola_roof"]
+                          "entity_id": [
+                            "cover.pergola_roof"
+                          ]
                         },
                         "data": {}
                       }
@@ -1344,7 +1363,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.open_cover",
                         "target": {
-                          "entity_id": ["cover.pergola_roof"]
+                          "entity_id": [
+                            "cover.pergola_roof"
+                          ]
                         },
                         "data": {}
                       }
@@ -1370,8 +1391,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Garage",
-                  "subtitle": "Ordering position: 50"
+                  "title": "Garage"
                 },
                 {
                   "type": "horizontal-stack",
@@ -1385,7 +1405,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.close_cover",
                         "target": {
-                          "entity_id": ["cover.garage_door"]
+                          "entity_id": [
+                            "cover.garage_door"
+                          ]
                         },
                         "data": {}
                       }
@@ -1399,7 +1421,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.open_cover",
                         "target": {
-                          "entity_id": ["cover.garage_door"]
+                          "entity_id": [
+                            "cover.garage_door"
+                          ]
                         },
                         "data": {}
                       }
@@ -1425,8 +1449,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Hall",
-                  "subtitle": "Ordering position: 60"
+                  "title": "Hall"
                 },
                 {
                   "type": "horizontal-stack",
@@ -1440,7 +1463,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.close_cover",
                         "target": {
-                          "entity_id": ["cover.hall_window"]
+                          "entity_id": [
+                            "cover.hall_window"
+                          ]
                         },
                         "data": {}
                       }
@@ -1454,7 +1479,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.open_cover",
                         "target": {
-                          "entity_id": ["cover.hall_window"]
+                          "entity_id": [
+                            "cover.hall_window"
+                          ]
                         },
                         "data": {}
                       }
@@ -1480,8 +1507,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Kitchen",
-                  "subtitle": "Ordering position: 70"
+                  "title": "Kitchen"
                 },
                 {
                   "type": "horizontal-stack",
@@ -1495,7 +1521,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.close_cover",
                         "target": {
-                          "entity_id": ["cover.kitchen_window"]
+                          "entity_id": [
+                            "cover.kitchen_window"
+                          ]
                         },
                         "data": {}
                       }
@@ -1509,7 +1537,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.open_cover",
                         "target": {
-                          "entity_id": ["cover.kitchen_window"]
+                          "entity_id": [
+                            "cover.kitchen_window"
+                          ]
                         },
                         "data": {}
                       }
@@ -1535,8 +1565,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Living Room",
-                  "subtitle": "Ordering position: 90"
+                  "title": "Living Room"
                 },
                 {
                   "type": "horizontal-stack",
@@ -1550,7 +1579,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.close_cover",
                         "target": {
-                          "entity_id": ["cover.living_room_window"]
+                          "entity_id": [
+                            "cover.living_room_window"
+                          ]
                         },
                         "data": {}
                       }
@@ -1564,7 +1595,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.open_cover",
                         "target": {
-                          "entity_id": ["cover.living_room_window"]
+                          "entity_id": [
+                            "cover.living_room_window"
+                          ]
                         },
                         "data": {}
                       }
@@ -1582,13 +1615,12 @@
             }
           ]
         }
-      ],
-      "show_icon_and_title": true
+      ]
     },
     {
       "icon": "mdi:dip-switch",
       "subview": false,
-      "title": "Switches: 40",
+      "title": "Switches",
       "path": "switches",
       "headerCardConfiguration": {
         "iconOn": "mdi:power-plug",
@@ -1620,7 +1652,10 @@
                     "action": "perform-action",
                     "perform_action": "switch.turn_off",
                     "target": {
-                      "entity_id": ["switch.ac", "switch.decorative_lights"]
+                      "entity_id": [
+                        "switch.ac",
+                        "switch.decorative_lights"
+                      ]
                     },
                     "data": {}
                   }
@@ -1634,7 +1669,10 @@
                     "action": "perform-action",
                     "perform_action": "switch.turn_on",
                     "target": {
-                      "entity_id": ["switch.ac", "switch.decorative_lights"]
+                      "entity_id": [
+                        "switch.ac",
+                        "switch.decorative_lights"
+                      ]
                     },
                     "data": {}
                   }
@@ -1651,8 +1689,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Living Room",
-                  "subtitle": "Ordering position: 90"
+                  "title": "Living Room"
                 },
                 {
                   "type": "horizontal-stack",
@@ -1666,7 +1703,9 @@
                         "action": "perform-action",
                         "perform_action": "switch.turn_off",
                         "target": {
-                          "entity_id": ["switch.decorative_lights"]
+                          "entity_id": [
+                            "switch.decorative_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -1680,7 +1719,9 @@
                         "action": "perform-action",
                         "perform_action": "switch.turn_on",
                         "target": {
-                          "entity_id": ["switch.decorative_lights"]
+                          "entity_id": [
+                            "switch.decorative_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -1706,8 +1747,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Other",
-                  "subtitle": "Ordering position: Infinity"
+                  "title": "Other"
                 },
                 {
                   "type": "horizontal-stack",
@@ -1721,7 +1761,9 @@
                         "action": "perform-action",
                         "perform_action": "switch.turn_off",
                         "target": {
-                          "entity_id": ["switch.ac"]
+                          "entity_id": [
+                            "switch.ac"
+                          ]
                         },
                         "data": {}
                       }
@@ -1735,7 +1777,9 @@
                         "action": "perform-action",
                         "perform_action": "switch.turn_on",
                         "target": {
-                          "entity_id": ["switch.ac"]
+                          "entity_id": [
+                            "switch.ac"
+                          ]
                         },
                         "data": {}
                       }
@@ -1753,13 +1797,12 @@
             }
           ]
         }
-      ],
-      "show_icon_and_title": true
+      ]
     },
     {
       "icon": "mdi:thermostat",
       "subview": false,
-      "title": "Climates: 50",
+      "title": "Climates",
       "path": "climates",
       "headerCardConfiguration": {
         "show_controls": false
@@ -1785,14 +1828,18 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Living Room",
-                  "subtitle": "Ordering position: 90"
+                  "title": "Living Room"
                 }
               ]
             },
             {
               "type": "custom:mushroom-climate-card",
-              "hvac_modes": ["off", "cool", "heat", "fan_only"],
+              "hvac_modes": [
+                "off",
+                "cool",
+                "heat",
+                "fan_only"
+              ],
               "show_temperature_control": true,
               "entity": "climate.ecobee"
             }
@@ -1806,8 +1853,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Utility Room",
-                  "subtitle": "Ordering position: 130"
+                  "title": "Utility Room"
                 }
               ]
             },
@@ -1816,7 +1862,12 @@
               "cards": [
                 {
                   "type": "custom:mushroom-climate-card",
-                  "hvac_modes": ["off", "cool", "heat", "fan_only"],
+                  "hvac_modes": [
+                    "off",
+                    "cool",
+                    "heat",
+                    "fan_only"
+                  ],
                   "show_temperature_control": true,
                   "entity": "climate.heatpump"
                 }
@@ -1827,7 +1878,12 @@
               "cards": [
                 {
                   "type": "custom:mushroom-climate-card",
-                  "hvac_modes": ["off", "cool", "heat", "fan_only"],
+                  "hvac_modes": [
+                    "off",
+                    "cool",
+                    "heat",
+                    "fan_only"
+                  ],
                   "show_temperature_control": true,
                   "entity": "climate.hvac"
                 }
@@ -1835,13 +1891,12 @@
             }
           ]
         }
-      ],
-      "show_icon_and_title": true
+      ]
     },
     {
       "icon": "mdi:robot-vacuum",
       "subview": false,
-      "title": "Vacuums: 70",
+      "title": "Vacuums",
       "path": "vacuums",
       "headerCardConfiguration": {
         "iconOn": "mdi:robot-vacuum",
@@ -1916,8 +1971,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Other",
-                  "subtitle": "Ordering position: Infinity"
+                  "title": "Other"
                 },
                 {
                   "type": "horizontal-stack",
@@ -1972,7 +2026,14 @@
                 {
                   "type": "custom:mushroom-vacuum-card",
                   "icon_animation": true,
-                  "commands": ["on_off", "start_pause", "stop", "locate", "clean_spot", "return_home"],
+                  "commands": [
+                    "on_off",
+                    "start_pause",
+                    "stop",
+                    "locate",
+                    "clean_spot",
+                    "return_home"
+                  ],
                   "tap_action": {
                     "action": "more-info"
                   },
@@ -1986,7 +2047,14 @@
                 {
                   "type": "custom:mushroom-vacuum-card",
                   "icon_animation": true,
-                  "commands": ["on_off", "start_pause", "stop", "locate", "clean_spot", "return_home"],
+                  "commands": [
+                    "on_off",
+                    "start_pause",
+                    "stop",
+                    "locate",
+                    "clean_spot",
+                    "return_home"
+                  ],
                   "tap_action": {
                     "action": "more-info"
                   },
@@ -2000,7 +2068,14 @@
                 {
                   "type": "custom:mushroom-vacuum-card",
                   "icon_animation": true,
-                  "commands": ["on_off", "start_pause", "stop", "locate", "clean_spot", "return_home"],
+                  "commands": [
+                    "on_off",
+                    "start_pause",
+                    "stop",
+                    "locate",
+                    "clean_spot",
+                    "return_home"
+                  ],
                   "tap_action": {
                     "action": "more-info"
                   },
@@ -2014,7 +2089,14 @@
                 {
                   "type": "custom:mushroom-vacuum-card",
                   "icon_animation": true,
-                  "commands": ["on_off", "start_pause", "stop", "locate", "clean_spot", "return_home"],
+                  "commands": [
+                    "on_off",
+                    "start_pause",
+                    "stop",
+                    "locate",
+                    "clean_spot",
+                    "return_home"
+                  ],
                   "tap_action": {
                     "action": "more-info"
                   },
@@ -2028,7 +2110,14 @@
                 {
                   "type": "custom:mushroom-vacuum-card",
                   "icon_animation": true,
-                  "commands": ["on_off", "start_pause", "stop", "locate", "clean_spot", "return_home"],
+                  "commands": [
+                    "on_off",
+                    "start_pause",
+                    "stop",
+                    "locate",
+                    "clean_spot",
+                    "return_home"
+                  ],
                   "tap_action": {
                     "action": "more-info"
                   },
@@ -2038,13 +2127,12 @@
             }
           ]
         }
-      ],
-      "show_icon_and_title": true
+      ]
     },
     {
       "icon": "mdi:palette",
       "subview": false,
-      "title": "Scenes: 80",
+      "title": "Scenes",
       "path": "scenes",
       "headerCardConfiguration": {
         "show_controls": false
@@ -2068,8 +2156,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Living Room",
-                  "subtitle": "Ordering position: 90"
+                  "title": "Living Room"
                 }
               ]
             },
@@ -2086,13 +2173,12 @@
             }
           ]
         }
-      ],
-      "show_icon_and_title": true
+      ]
     },
     {
       "icon": "mdi:valve",
       "subview": false,
-      "title": "Valves: 100",
+      "title": "Valves",
       "path": "valves",
       "headerCardConfiguration": {
         "iconOn": "mdi:valve-open",
@@ -2124,7 +2210,12 @@
                     "action": "perform-action",
                     "perform_action": "valve.close_valve",
                     "target": {
-                      "entity_id": ["valve.back_garden", "valve.front_garden", "valve.orchard", "valve.trees"]
+                      "entity_id": [
+                        "valve.back_garden",
+                        "valve.front_garden",
+                        "valve.orchard",
+                        "valve.trees"
+                      ]
                     },
                     "data": {}
                   }
@@ -2138,7 +2229,12 @@
                     "action": "perform-action",
                     "perform_action": "valve.open_valve",
                     "target": {
-                      "entity_id": ["valve.back_garden", "valve.front_garden", "valve.orchard", "valve.trees"]
+                      "entity_id": [
+                        "valve.back_garden",
+                        "valve.front_garden",
+                        "valve.orchard",
+                        "valve.trees"
+                      ]
                     },
                     "data": {}
                   }
@@ -2155,8 +2251,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Backyard",
-                  "subtitle": "Ordering position: 20"
+                  "title": "Backyard"
                 },
                 {
                   "type": "horizontal-stack",
@@ -2170,7 +2265,10 @@
                         "action": "perform-action",
                         "perform_action": "valve.close_valve",
                         "target": {
-                          "entity_id": ["valve.back_garden", "valve.orchard"]
+                          "entity_id": [
+                            "valve.back_garden",
+                            "valve.orchard"
+                          ]
                         },
                         "data": {}
                       }
@@ -2184,7 +2282,10 @@
                         "action": "perform-action",
                         "perform_action": "valve.open_valve",
                         "target": {
-                          "entity_id": ["valve.back_garden", "valve.orchard"]
+                          "entity_id": [
+                            "valve.back_garden",
+                            "valve.orchard"
+                          ]
                         },
                         "data": {}
                       }
@@ -2235,8 +2336,7 @@
               "cards": [
                 {
                   "type": "custom:mushroom-title-card",
-                  "title": "Frontyard",
-                  "subtitle": "Ordering position: 40"
+                  "title": "Frontyard"
                 },
                 {
                   "type": "horizontal-stack",
@@ -2250,7 +2350,10 @@
                         "action": "perform-action",
                         "perform_action": "valve.close_valve",
                         "target": {
-                          "entity_id": ["valve.front_garden", "valve.trees"]
+                          "entity_id": [
+                            "valve.front_garden",
+                            "valve.trees"
+                          ]
                         },
                         "data": {}
                       }
@@ -2264,7 +2367,10 @@
                         "action": "perform-action",
                         "perform_action": "valve.open_valve",
                         "target": {
-                          "entity_id": ["valve.front_garden", "valve.trees"]
+                          "entity_id": [
+                            "valve.front_garden",
+                            "valve.trees"
+                          ]
                         },
                         "data": {}
                       }
@@ -2307,8 +2413,7 @@
             }
           ]
         }
-      ],
-      "show_icon_and_title": true
+      ]
     },
     {
       "title": "Attic Landing",

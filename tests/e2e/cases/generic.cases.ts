@@ -8,7 +8,7 @@ export const GENERIC_CASES: StrategyOptionCase[] = [
     name: 'Generic: Default options',
     viewPath: 'home',
     options: {},
-    snapshot: 'default-dashboard',
+    snapshot: 'generic-default-dashboard',
   },
   {
     name: 'Generic: Show positions',
@@ -16,6 +16,6 @@ export const GENERIC_CASES: StrategyOptionCase[] = [
     options: {
       show_positions: true,
     },
-    snapshot: 'show-positions',
+    snapshot: 'generic-show-positions',
   },
 ];
