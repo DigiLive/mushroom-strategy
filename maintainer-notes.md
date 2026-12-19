@@ -88,7 +88,7 @@ This ensures you don't need to remember the specific `mike` or `mkdocs` commands
   "...": "...",
   "scripts": {
     "docs:serve": "mkdocs serve",
-    "docs:serve-versioned": "mike serve",
+    "docs:serve:versioned": "mike serve",
     "docs:list": "mike list",
     "...": "..."
   }

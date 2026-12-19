@@ -67,6 +67,7 @@ nav:
   - Contributing:
     - contributing/index.md
     - Getting Started: contributing/getting-started.md
+    - End-to-End Testing: contributing/end-to-end-testing.md
     - Workflow: contributing/workflow.md
     - Code: contributing/code.md
     - Documentation: contributing/documentation.md

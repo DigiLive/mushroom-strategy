@@ -15,8 +15,8 @@ import { logMessage, lvlWarn } from './debug';
  *
  * Supports chaining for building complex filter queries.
  *
- * @template T The specific type of RegistryEntry being filtered.
- * @template K A property name of the specific entry-type.
+ * @typeParam T The specific type of RegistryEntry being filtered.
+ * @typeParam K A property name of the specific entry-type.
  */
 class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   private readonly entries: T[];
@@ -27,7 +27,7 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Creates a RegistryFilter.
    *
-   * @param {T[]} entries Registry entries to filter.
+   * @param entries - Registry entries to filter.
    */
   constructor(entries: T[]) {
     this.entries = entries;
@@ -38,6 +38,8 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
 
   /**
    * Inverts the outcome of the next filter method in the chain.
+   *
+   * @returns This instance for chaining.
    *
    * @remarks
    * Double chaining like `.not().not().whereX()` cancels out the inversion for whereX().
@@ -51,6 +53,8 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Resets the internal filter chain, allowing the instance to be reused for new filtering operations on the same set
    * of entries.
+   *
+   * @returns This instance for chaining.
    */
   resetFilters(): this {
     this.filters = [];
@@ -62,8 +66,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Adds a custom filter predicate to the filter chain.
    *
-   * @param {(entry: T) => boolean} predicate A function that takes a registry entry and returns true if it should be
-   *                                          included.
+   * @param predicate - A function that takes a registry entry and returns true if it should be included.
+   *
+   * @returns This instance for chaining.
    */
   where(predicate: (entry: T) => boolean): this {
     this.filters.push(this.checkInversion(predicate));
@@ -74,8 +79,10 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Applies a set of filters only if a condition is met.
    *
-   * @param {boolean} condition The condition to check.
-   * @param {(filter: this) => this} callback A function that receives the filter instance and applies more filters.
+   * @param condition - The condition to check.
+   * @param callback - A function that receives the filter instance and applies more filters.
+   *
+   * @returns This instance for chaining.
    */
   when(condition: boolean, callback: (filter: this) => this): this {
     if (condition) {
@@ -87,8 +94,10 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Filters entries by their `area_id`.
    *
-   * @param {string|null} [areaId] - The area id to match.
-   * @param {boolean} [expandToDevice=true] - Whether to evaluate the device's `area_id` (see remarks).
+   * @param [areaId] - The area id to match.
+   * @param [expandToDevice] - Whether to evaluate the device's `area_id` (see remarks).
+   *
+   * @returns This instance for chaining.
    *
    * @remarks
    * The entry's `area_id` must match `areaId` (with special handling for 'undisclosed').
@@ -132,7 +141,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
    *
    * It checks different name properties based on the entry type (name, original_name, name_by_user).
    *
-   * @param {string} subString The subString to search for in the entry's name.
+   * @param subString - The subString to search for in the entry's name.
+   *
+   * @returns This instance for chaining.
    */
   whereNameContains(subString: string): this {
     const lowered = subString.toLowerCase();
@@ -152,8 +163,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Filters entities by their domain (e.g., "light", "sensor").
    *
-   * @param {string} domain The domain to filter by.
-   *                        Entries whose entity_id starts with the domain are kept.
+   * @param domain - The domain to filter by. Entries whose entity_id starts with the domain are kept.
+   *
+   * @returns This instance for chaining.
    */
   whereDomain(domain: string): this {
     const prefix = domain + '.';
@@ -170,7 +182,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
    * - Entries with a **strictly** matching `floor_id` are kept.
    * - If `floorId` is undefined (or omitted), entries without a `floor_id` property are kept.
    *
-   * @param {string | null | undefined} [floorId] The floor id to strictly match.
+   * @param [floorId] - The floor id to strictly match.
+   *
+   * @returns This instance for chaining.
    */
   whereFloorId(floorId?: string | null): this {
     const predicate = (entry: T) => {
@@ -190,7 +204,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
    * - Entries with a **strictly** matching `id` or `device_id` are kept.
    * - If `deviceId` is undefined, only entries without both `id` and `device_id` are kept.
    *
-   * @param {string | null | undefined} [deviceId] The device id to strictly match.
+   * @param [deviceId] - The device id to strictly match.
+   *
+   * @returns This instance for chaining.
    */
   whereDeviceId(deviceId?: string | null): this {
     const predicate = (entry: T) => {
@@ -214,7 +230,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
    * - Entities with a matching `entity_id` are kept.
    * - If `entityId` is undefined, only entries without an `entity_id` property are kept.
    *
-   * @param {string | null | undefined} [entityId] The entity id to match.
+   * @param [entityId] - The entity id to match.
+   *
+   * @returns This instance for chaining.
    */
   whereEntityId(entityId?: string | null): this {
     const predicate = (entry: T) =>
@@ -227,10 +245,11 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Filters entries **strictly** by their `disabled_by` status.
    *
-   * @param {EntityRegistryEntry['disabled_by'] | DeviceRegistryEntry['disabled_by'] | undefined} [disabledBy]
-   *   The reason the entry was disabled (e.g., "user", "integration", etc.).
-   *   Entries with a matching `disabled_by` value are kept.
-   *   If `disabledBy` is undefined, only entries without a `disabled_by` property are kept.
+   * @param [disabledBy] - The reason the entry was disabled (e.g., "user", "integration", etc.).
+   *                       Entries with a matching `disabled_by` value are kept.
+   *                       If `disabledBy` is undefined, only entries without a `disabled_by` property are kept.
+   *
+   * @returns This instance for chaining.
    */
   whereDisabledBy(disabledBy?: EntityRegistryEntry['disabled_by'] | DeviceRegistryEntry['disabled_by']): this {
     const predicate = (entry: T) => {
@@ -247,10 +266,11 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Filters entities by their `hidden_by` status.
    *
-   * @param {EntityRegistryEntry['hidden_by'] | undefined} [hiddenBy]
-   *   The reason the entity was hidden (e.g., "user", "integration", etc.).
-   *   Entries with a matching `hidden_by` value are included.
-   *   If undefined, only entries without a `hidden_by` property are included.
+   * @param [hiddenBy] - The reason the entity was hidden (e.g., "user", "integration", etc.).
+   *                     Entries with a matching `hidden_by` value are included.
+   *                     If undefined, only entries without a `hidden_by` property are included.
+   *
+   * @returns This instance for chaining.
    */
   whereHiddenBy(hiddenBy?: EntityRegistryEntry['hidden_by']): this {
     const predicate = (entry: T) => {
@@ -269,8 +289,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
    *
    * Optionally, it can also filter out entries that are marked as hidden in the strategy options.
    *
-   * @param {boolean} [applyStrategyOptions = true] If true, entries marked as hidden in the strategy options are also
-   *                                                filtered out.
+   * @param [applyStrategyOptions] - If true, entries marked as hidden in the strategy options are also filtered out.
+   *
+   * @returns This instance for chaining.
    */
   isNotHidden(applyStrategyOptions: boolean = true): this {
     const predicate = (entry: T) => {
@@ -283,7 +304,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
       const id = entry[this.entryIdentifier] as keyof StrategyConfig['card_options'];
       const typeConfiguration =
         this.entryIdentifier === 'area_id' ? Registry.strategyOptions.areas : Registry.strategyOptions.card_options;
-      const configuration = { ...typeConfiguration['_'], ...typeConfiguration[id] };
+      // FIXME: const typeConfiguration must be checked for a null value.
+      const configuration =
+        'entity_id' in entry ? Registry.getCardOptions(entry) : { ...typeConfiguration['_'], ...typeConfiguration[id] };
 
       const isHiddenByConfiguration = 'hidden' in configuration && configuration.hidden === true;
 
@@ -297,7 +320,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Filters entries strictly by their `entity_category`.
    *
-   * @param {EntityCategory | null} entityCategory The desired entity_category (e.g., 'config', 'diagnostic', or null).
+   * @param entityCategory - The desired entity_category (e.g., 'config', 'diagnostic', or null).
+   *
+   * @returns This instance for chaining.
    */
   whereEntityCategory(entityCategory?: EntityCategory | null): this {
     // TODO: Should this match the `this.filters.push(this.checkInversion(predicate));` pattern instead?
@@ -318,7 +343,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Filters entries strictly by their state.
    *
-   * @param {HassEntities[string]['state']} state The desired state (e.g., 'unavailable', 'unknown').
+   * @param state - The desired state (e.g., 'unavailable', 'unknown').
+   *
+   * @returns This instance for chaining.
    */
   whereState(state: HassEntities[string]['state']): this {
     const predicate = (entry: T) => {
@@ -339,10 +366,11 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Sorts the entries based on the specified keys in order of priority.
    *
-   * @param {K[]} propertyNames An array of property names to sort by, in order of priority.
-   * @param {'asc' | 'desc'} [direction='asc'] The sort direction: 'asc' for ascending, 'desc' for descending.
+   * @param propertyNames - An array of property names to sort by, in order of priority.
+   * @param [direction] - The sort direction: 'asc' for ascending, 'desc' for descending.
    *
-   * @returns {RegistryFilter<T>} A new RegistryFilter instance with the entries sorted.
+   * @returns A new RegistryFilter instance with the entries sorted.
+   *
    * @remarks
    * - Each property in `propertyNames` is used in order to break ties from the previous property.
    * - Special values like `null`, `undefined`, `Infinity`, and `-Infinity` are handled via `getSortPriority`.
@@ -392,7 +420,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Takes a specified number of entries from the beginning of the filtered results.
    *
-   * @param {number} count The number of entries to take. If negative, defaults to 0.
+   * @param count - The number of entries to take. If negative, defaults to 0.
+   *
+   * @returns This instance for chaining.
    */
   take(count: number): this {
     const safeCount = Math.max(0, count);
@@ -405,7 +435,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Skips a specified number of entries from the beginning of the filtered results.
    *
-   * @param {number} count The number of entries to skip. If negative, defaults to 0.
+   * @param count - The number of entries to skip. If negative, defaults to 0.
+   *
+   * @returns This instance for chaining.
    */
   skip(count: number): this {
     const safeCount = Math.max(0, count);
@@ -417,6 +449,8 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
 
   /**
    * Applies all the accumulated filters to the entries and returns the resulting array.
+   *
+   * @returns An array of entries that satisfy all the filters.
    *
    * @remarks
    * - This method creates a forked (shallow-copied) RegistryFilter instance to ensure immutability.
@@ -435,8 +469,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Retrieves an array of values for a specified property from the filtered entries.
    *
-   * @param {keyof T} propertyName - The name of the property whose values are to be retrieved.
-   * @returns {Array<T[keyof T]>} An array of values corresponding to the specified property.
+   * @param propertyName - The name of the property whose values are to be retrieved.
+   *
+   * @returns An array of values corresponding to the specified property.
    *                               If the property does not exist in any entry, those entries will be filtered out.
    */
   getValuesByProperty(propertyName: keyof T): Array<T[keyof T]> {
@@ -446,6 +481,8 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
 
   /**
    * Applies all the accumulated filters to the entries and returns the first remaining entry.
+   *
+   * @returns The first entry that satisfies all the filters, or undefined if no entries match.
    *
    * @remarks
    * - This method creates a forked (shallow-copied) RegistryFilter instance to ensure immutability.
@@ -463,6 +500,9 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
 
   /**
    * Applies the filters on a forked instance and returns the single matching entry.
+   *
+   * @returns The single entry that satisfies all the filters, or undefined if no entries match or if multiple entries
+   *          match.
    *
    * @remarks
    * - This method creates a forked (shallow-copied) RegistryFilter instance to ensure immutability.
@@ -488,6 +528,8 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
    * Applies the filters on a forked instance and returns the number of matching entries.
    * The original RegistryFilter instance remains unchanged and can be reused for further filtering.
    *
+   * @returns The number of entries that satisfy all the filters.
+   *
    * @remarks
    * - This method creates a forked (shallow-copied) RegistryFilter instance to ensure immutability.
    * - The original `entries` and `filters` arrays are not mutated or affected by this operation.
@@ -503,12 +545,10 @@ class RegistryFilter<T extends RegistryEntry, K extends keyof T = keyof T> {
   /**
    * Checks the inversion flag set by {@link not} to a filter predicate and applies the inversion if necessary.
    *
-   * @param {((entry: T) => boolean)} predicate The filter predicate to apply the inversion to.
+   * @param predicate - The filter predicate to apply the inversion to.
    *
-   * @returns {((entry: T) => boolean)} The predicate with the inversion applied, or the original predicate if no
+   * @returns The predicate with the inversion applied, or the original predicate if no
    *                                    inversion is to be applied.
-   *
-   * @private
    */
   private checkInversion(predicate: (entry: T) => boolean): (entry: T) => boolean {
     if (this.invertNext) {

@@ -72,15 +72,15 @@ Hidden/Disabled entities are excluded from this count.
 
 The `badges` group enables you to specify its configuration of badges.
 
-| Name             | type    | default | Description                                 |
-|:-----------------|:--------|:--------|:--------------------------------------------|
-| `light_count`    | boolean | `false` | Number of lights on.                        |
-| `fan_count`      | boolean | `false` | Number of fans on.                          |
-| `cover_count`    | boolean | `false` | Number of covers not closed. No tap action. |
-| `switch_count`   | boolean | `false` | Number of switches on.                      |
-| `climate_count`  | boolean | `false` | Number of climate not off. No tap action.   |
-| `weather_entity` | string  | `auto`  | Entity id for the weather badge to use.     |
-| `extra_badges`   | array   | `[]`    | List of extra badges to show.               |
+| Name              | Badge Description                           | type    | default | Description                           |
+| :---------------- | :------------------------------------------ | :------ | :------ | :------------------------------------ |
+| `light_count`     | Number of lights on                         | boolean | `false` | Visible.                              |
+| `fan_count`       | Number of fans on                           | boolean | `false` | Visible.                              |
+| `cover_count`     | Number of covers not closed. No tap action. | boolean | `false` | Visible.                              |
+| `switch_count`    | Number of switches on                       | boolean | `false` | Visible.                              |
+| `climate_count`   | Number of climate not off. No tap action.   | boolean | `false` | Visible.                              |
+| `weather_entity`  | Weather entity                              | string  | `auto`  | Entity id of the shown weather badge. |
+| `extra_badges`    | Extra badges                                | array   | `[]`    | List of extra badges to show.         |
 
 If `weather_entity` is set to `auto`, the weather badge uses the first entity of the weather domain it finds.<br>
 You can define a custom entity to use by setting an entity id.
