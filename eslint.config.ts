@@ -58,6 +58,12 @@ export default defineConfig(
       },
     },
     rules: {
+      'jsdoc/check-tag-names': [
+        'warn',
+        {
+          typed: false,
+        },
+      ],
       'jsdoc/tag-lines': ['warn', 'any', { startLines: 1, endLines: 0 }],
       'jsdoc/require-hyphen-before-param-description': ['warn', 'always'],
     },
