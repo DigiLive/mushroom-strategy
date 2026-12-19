@@ -17,7 +17,10 @@
         {
           "type": "entity",
           "entity": "weather.demo_weather_north",
-          "state_content": ["state", "temperature"]
+          "state_content": [
+            "state",
+            "temperature"
+          ]
         },
         {
           "type": "custom:mushroom-template-badge",
@@ -91,7 +94,10 @@
             },
             "perform_action": "switch.turn_off",
             "target": {
-              "entity_id": ["switch.ac", "switch.decorative_lights"]
+              "entity_id": [
+                "switch.ac",
+                "switch.decorative_lights"
+              ]
             }
           },
           "hold_action": {
@@ -581,6 +587,17 @@
               "media_query": "(max-width: 1343px)"
             }
           ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:mushroom-template-card",
+              "primary": "Test Extra Card",
+              "color": "pink",
+              "icon": "mdi:flask"
+            }
+          ]
         }
       ]
     },
@@ -678,7 +695,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_off",
                         "target": {
-                          "entity_id": ["light.entrance_color_white_lights"]
+                          "entity_id": [
+                            "light.entrance_color_white_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -692,7 +711,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_on",
                         "target": {
-                          "entity_id": ["light.entrance_color_white_lights"]
+                          "entity_id": [
+                            "light.entrance_color_white_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -714,7 +735,11 @@
                   "entity_id": "light.entrance_color_white_lights"
                 },
                 "data": {
-                  "rgb_color": [255, 255, 255]
+                  "rgb_color": [
+                    255,
+                    255,
+                    255
+                  ]
                 }
               },
               "entity": "light.entrance_color_white_lights"
@@ -743,7 +768,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_off",
                         "target": {
-                          "entity_id": ["light.kitchen_lights"]
+                          "entity_id": [
+                            "light.kitchen_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -757,7 +784,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_on",
                         "target": {
-                          "entity_id": ["light.kitchen_lights"]
+                          "entity_id": [
+                            "light.kitchen_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -779,7 +808,11 @@
                   "entity_id": "light.kitchen_lights"
                 },
                 "data": {
-                  "rgb_color": [255, 255, 255]
+                  "rgb_color": [
+                    255,
+                    255,
+                    255
+                  ]
                 }
               },
               "entity": "light.kitchen_lights"
@@ -808,7 +841,10 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_off",
                         "target": {
-                          "entity_id": ["light.ceiling_lights", "light.living_room_rgbww_lights"]
+                          "entity_id": [
+                            "light.ceiling_lights",
+                            "light.living_room_rgbww_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -822,7 +858,10 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_on",
                         "target": {
-                          "entity_id": ["light.ceiling_lights", "light.living_room_rgbww_lights"]
+                          "entity_id": [
+                            "light.ceiling_lights",
+                            "light.living_room_rgbww_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -847,7 +886,11 @@
                       "entity_id": "light.ceiling_lights"
                     },
                     "data": {
-                      "rgb_color": [255, 255, 255]
+                      "rgb_color": [
+                        255,
+                        255,
+                        255
+                      ]
                     }
                   },
                   "entity": "light.ceiling_lights"
@@ -870,7 +913,11 @@
                       "entity_id": "light.living_room_rgbww_lights"
                     },
                     "data": {
-                      "rgb_color": [255, 255, 255]
+                      "rgb_color": [
+                        255,
+                        255,
+                        255
+                      ]
                     }
                   },
                   "entity": "light.living_room_rgbww_lights"
@@ -901,7 +948,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_off",
                         "target": {
-                          "entity_id": ["light.bed_light"]
+                          "entity_id": [
+                            "light.bed_light"
+                          ]
                         },
                         "data": {}
                       }
@@ -915,7 +964,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_on",
                         "target": {
-                          "entity_id": ["light.bed_light"]
+                          "entity_id": [
+                            "light.bed_light"
+                          ]
                         },
                         "data": {}
                       }
@@ -937,7 +988,11 @@
                   "entity_id": "light.bed_light"
                 },
                 "data": {
-                  "rgb_color": [255, 255, 255]
+                  "rgb_color": [
+                    255,
+                    255,
+                    255
+                  ]
                 }
               },
               "entity": "light.bed_light"
@@ -966,7 +1021,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_off",
                         "target": {
-                          "entity_id": ["light.office_rgbw_lights"]
+                          "entity_id": [
+                            "light.office_rgbw_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -980,7 +1037,9 @@
                         "action": "perform-action",
                         "perform_action": "light.turn_on",
                         "target": {
-                          "entity_id": ["light.office_rgbw_lights"]
+                          "entity_id": [
+                            "light.office_rgbw_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -1002,7 +1061,11 @@
                   "entity_id": "light.office_rgbw_lights"
                 },
                 "data": {
-                  "rgb_color": [255, 255, 255]
+                  "rgb_color": [
+                    255,
+                    255,
+                    255
+                  ]
                 }
               },
               "entity": "light.office_rgbw_lights"
@@ -1294,7 +1357,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.close_cover",
                         "target": {
-                          "entity_id": ["cover.pergola_roof"]
+                          "entity_id": [
+                            "cover.pergola_roof"
+                          ]
                         },
                         "data": {}
                       }
@@ -1308,7 +1373,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.open_cover",
                         "target": {
-                          "entity_id": ["cover.pergola_roof"]
+                          "entity_id": [
+                            "cover.pergola_roof"
+                          ]
                         },
                         "data": {}
                       }
@@ -1348,7 +1415,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.close_cover",
                         "target": {
-                          "entity_id": ["cover.garage_door"]
+                          "entity_id": [
+                            "cover.garage_door"
+                          ]
                         },
                         "data": {}
                       }
@@ -1362,7 +1431,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.open_cover",
                         "target": {
-                          "entity_id": ["cover.garage_door"]
+                          "entity_id": [
+                            "cover.garage_door"
+                          ]
                         },
                         "data": {}
                       }
@@ -1402,7 +1473,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.close_cover",
                         "target": {
-                          "entity_id": ["cover.hall_window"]
+                          "entity_id": [
+                            "cover.hall_window"
+                          ]
                         },
                         "data": {}
                       }
@@ -1416,7 +1489,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.open_cover",
                         "target": {
-                          "entity_id": ["cover.hall_window"]
+                          "entity_id": [
+                            "cover.hall_window"
+                          ]
                         },
                         "data": {}
                       }
@@ -1456,7 +1531,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.close_cover",
                         "target": {
-                          "entity_id": ["cover.kitchen_window"]
+                          "entity_id": [
+                            "cover.kitchen_window"
+                          ]
                         },
                         "data": {}
                       }
@@ -1470,7 +1547,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.open_cover",
                         "target": {
-                          "entity_id": ["cover.kitchen_window"]
+                          "entity_id": [
+                            "cover.kitchen_window"
+                          ]
                         },
                         "data": {}
                       }
@@ -1510,7 +1589,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.close_cover",
                         "target": {
-                          "entity_id": ["cover.living_room_window"]
+                          "entity_id": [
+                            "cover.living_room_window"
+                          ]
                         },
                         "data": {}
                       }
@@ -1524,7 +1605,9 @@
                         "action": "perform-action",
                         "perform_action": "cover.open_cover",
                         "target": {
-                          "entity_id": ["cover.living_room_window"]
+                          "entity_id": [
+                            "cover.living_room_window"
+                          ]
                         },
                         "data": {}
                       }
@@ -1579,7 +1662,10 @@
                     "action": "perform-action",
                     "perform_action": "switch.turn_off",
                     "target": {
-                      "entity_id": ["switch.ac", "switch.decorative_lights"]
+                      "entity_id": [
+                        "switch.ac",
+                        "switch.decorative_lights"
+                      ]
                     },
                     "data": {}
                   }
@@ -1593,7 +1679,10 @@
                     "action": "perform-action",
                     "perform_action": "switch.turn_on",
                     "target": {
-                      "entity_id": ["switch.ac", "switch.decorative_lights"]
+                      "entity_id": [
+                        "switch.ac",
+                        "switch.decorative_lights"
+                      ]
                     },
                     "data": {}
                   }
@@ -1624,7 +1713,9 @@
                         "action": "perform-action",
                         "perform_action": "switch.turn_off",
                         "target": {
-                          "entity_id": ["switch.decorative_lights"]
+                          "entity_id": [
+                            "switch.decorative_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -1638,7 +1729,9 @@
                         "action": "perform-action",
                         "perform_action": "switch.turn_on",
                         "target": {
-                          "entity_id": ["switch.decorative_lights"]
+                          "entity_id": [
+                            "switch.decorative_lights"
+                          ]
                         },
                         "data": {}
                       }
@@ -1678,7 +1771,9 @@
                         "action": "perform-action",
                         "perform_action": "switch.turn_off",
                         "target": {
-                          "entity_id": ["switch.ac"]
+                          "entity_id": [
+                            "switch.ac"
+                          ]
                         },
                         "data": {}
                       }
@@ -1692,7 +1787,9 @@
                         "action": "perform-action",
                         "perform_action": "switch.turn_on",
                         "target": {
-                          "entity_id": ["switch.ac"]
+                          "entity_id": [
+                            "switch.ac"
+                          ]
                         },
                         "data": {}
                       }
@@ -1747,7 +1844,12 @@
             },
             {
               "type": "custom:mushroom-climate-card",
-              "hvac_modes": ["off", "cool", "heat", "fan_only"],
+              "hvac_modes": [
+                "off",
+                "cool",
+                "heat",
+                "fan_only"
+              ],
               "show_temperature_control": true,
               "entity": "climate.ecobee"
             }
@@ -1770,7 +1872,12 @@
               "cards": [
                 {
                   "type": "custom:mushroom-climate-card",
-                  "hvac_modes": ["off", "cool", "heat", "fan_only"],
+                  "hvac_modes": [
+                    "off",
+                    "cool",
+                    "heat",
+                    "fan_only"
+                  ],
                   "show_temperature_control": true,
                   "entity": "climate.heatpump"
                 }
@@ -1781,7 +1888,12 @@
               "cards": [
                 {
                   "type": "custom:mushroom-climate-card",
-                  "hvac_modes": ["off", "cool", "heat", "fan_only"],
+                  "hvac_modes": [
+                    "off",
+                    "cool",
+                    "heat",
+                    "fan_only"
+                  ],
                   "show_temperature_control": true,
                   "entity": "climate.hvac"
                 }
@@ -1924,7 +2036,14 @@
                 {
                   "type": "custom:mushroom-vacuum-card",
                   "icon_animation": true,
-                  "commands": ["on_off", "start_pause", "stop", "locate", "clean_spot", "return_home"],
+                  "commands": [
+                    "on_off",
+                    "start_pause",
+                    "stop",
+                    "locate",
+                    "clean_spot",
+                    "return_home"
+                  ],
                   "tap_action": {
                     "action": "more-info"
                   },
@@ -1938,7 +2057,14 @@
                 {
                   "type": "custom:mushroom-vacuum-card",
                   "icon_animation": true,
-                  "commands": ["on_off", "start_pause", "stop", "locate", "clean_spot", "return_home"],
+                  "commands": [
+                    "on_off",
+                    "start_pause",
+                    "stop",
+                    "locate",
+                    "clean_spot",
+                    "return_home"
+                  ],
                   "tap_action": {
                     "action": "more-info"
                   },
@@ -1952,7 +2078,14 @@
                 {
                   "type": "custom:mushroom-vacuum-card",
                   "icon_animation": true,
-                  "commands": ["on_off", "start_pause", "stop", "locate", "clean_spot", "return_home"],
+                  "commands": [
+                    "on_off",
+                    "start_pause",
+                    "stop",
+                    "locate",
+                    "clean_spot",
+                    "return_home"
+                  ],
                   "tap_action": {
                     "action": "more-info"
                   },
@@ -1966,7 +2099,14 @@
                 {
                   "type": "custom:mushroom-vacuum-card",
                   "icon_animation": true,
-                  "commands": ["on_off", "start_pause", "stop", "locate", "clean_spot", "return_home"],
+                  "commands": [
+                    "on_off",
+                    "start_pause",
+                    "stop",
+                    "locate",
+                    "clean_spot",
+                    "return_home"
+                  ],
                   "tap_action": {
                     "action": "more-info"
                   },
@@ -1980,7 +2120,14 @@
                 {
                   "type": "custom:mushroom-vacuum-card",
                   "icon_animation": true,
-                  "commands": ["on_off", "start_pause", "stop", "locate", "clean_spot", "return_home"],
+                  "commands": [
+                    "on_off",
+                    "start_pause",
+                    "stop",
+                    "locate",
+                    "clean_spot",
+                    "return_home"
+                  ],
                   "tap_action": {
                     "action": "more-info"
                   },
@@ -2073,7 +2220,12 @@
                     "action": "perform-action",
                     "perform_action": "valve.close_valve",
                     "target": {
-                      "entity_id": ["valve.back_garden", "valve.front_garden", "valve.orchard", "valve.trees"]
+                      "entity_id": [
+                        "valve.back_garden",
+                        "valve.front_garden",
+                        "valve.orchard",
+                        "valve.trees"
+                      ]
                     },
                     "data": {}
                   }
@@ -2087,7 +2239,12 @@
                     "action": "perform-action",
                     "perform_action": "valve.open_valve",
                     "target": {
-                      "entity_id": ["valve.back_garden", "valve.front_garden", "valve.orchard", "valve.trees"]
+                      "entity_id": [
+                        "valve.back_garden",
+                        "valve.front_garden",
+                        "valve.orchard",
+                        "valve.trees"
+                      ]
                     },
                     "data": {}
                   }
@@ -2118,7 +2275,10 @@
                         "action": "perform-action",
                         "perform_action": "valve.close_valve",
                         "target": {
-                          "entity_id": ["valve.back_garden", "valve.orchard"]
+                          "entity_id": [
+                            "valve.back_garden",
+                            "valve.orchard"
+                          ]
                         },
                         "data": {}
                       }
@@ -2132,7 +2292,10 @@
                         "action": "perform-action",
                         "perform_action": "valve.open_valve",
                         "target": {
-                          "entity_id": ["valve.back_garden", "valve.orchard"]
+                          "entity_id": [
+                            "valve.back_garden",
+                            "valve.orchard"
+                          ]
                         },
                         "data": {}
                       }
@@ -2197,7 +2360,10 @@
                         "action": "perform-action",
                         "perform_action": "valve.close_valve",
                         "target": {
-                          "entity_id": ["valve.front_garden", "valve.trees"]
+                          "entity_id": [
+                            "valve.front_garden",
+                            "valve.trees"
+                          ]
                         },
                         "data": {}
                       }
@@ -2211,7 +2377,10 @@
                         "action": "perform-action",
                         "perform_action": "valve.open_valve",
                         "target": {
-                          "entity_id": ["valve.front_garden", "valve.trees"]
+                          "entity_id": [
+                            "valve.front_garden",
+                            "valve.trees"
+                          ]
                         },
                         "data": {}
                       }
