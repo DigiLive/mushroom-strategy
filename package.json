@@ -73,7 +73,7 @@
     "docs:serve:versioned": "mike serve",
     "e2e:provision": "tsx tests/e2e/provision.ts",
     "e2e:update-snapshots": "playwright test tests/e2e/specs/strategy-options.spec.ts --update-snapshots",
-    "json:format": "prettier --write \"**/*.json\"",
+    "json:format": "prettier --write \"**/*.json\" \"!tests/e2e/snapshots/**\"",
     "lint:code": "eslint .",
     "lint:md": "markdownlint-cli2",
     "lint:md:fix": "markdownlint-cli2 --fix",
