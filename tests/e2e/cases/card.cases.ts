@@ -1,12 +1,6 @@
 import type { StrategyOptionCase } from '../types/test-cases';
 
-
-
 import { TEST_ICON } from '../fixtures/structure';
-
-
-
-
 
 /**
  * E2E test cases for entity card options of the dashboard strategy.

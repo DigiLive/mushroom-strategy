@@ -1,9 +1,5 @@
 import type { StrategyOptionCase } from '../types/test-cases';
 
-
-
-
-
 /**
  * E2E test cases for domain-specific options of the dashboard strategy.
  */
