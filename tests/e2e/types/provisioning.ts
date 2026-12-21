@@ -1,3 +1,6 @@
+import type { HomeAssistantWsClient } from '../helpers/ha-ws';
+import { RegistryData } from './home-assistant';
+
 /**
  * Provisioning operation details.
  *
@@ -39,4 +42,14 @@ export interface CleanupResults {
   areas: string[];
   automations: string[];
   scenes: string[];
+}
+
+/**
+ * Registry entries that are not part of the test dataset.
+ */
+export interface UnexpectedEntries {
+  areas: RegistryData['areas'];
+  floors: RegistryData['floors'];
+  automations: RegistryData['entities'];
+  scenes: RegistryData['entities'];
 }

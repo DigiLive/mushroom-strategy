@@ -7,6 +7,8 @@ import {
 } from '@digilive/home-assistant-frontend-types';
 import { Lovelace } from '@digilive/lovelace-mushroom-types';
 
+import { HomeAssistantWsClient } from '../helpers/ha-ws';
+
 /**
  * Minimal structural typing for Home Assistant's `ha-panel-lovelace` DOM element.
  *
@@ -33,3 +35,8 @@ export interface RegistryContext {
   devices: DeviceRegistryEntry[];
   entities: EntityRegistryEntry[];
 }
+
+/**
+ * Registry collections returned by the Home Assistant WebSocket client.
+ */
+export type RegistryData = Awaited<ReturnType<HomeAssistantWsClient['getRegistries']>>;
