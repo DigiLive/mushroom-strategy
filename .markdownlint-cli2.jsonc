@@ -29,6 +29,9 @@
         "br",
         "summary",
         "details"
+      ],
+      "table_allowed_elements": [
+        "br"
       ]
     },
     "MD040": false,
