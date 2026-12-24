@@ -65,7 +65,7 @@
     "ws": "^8.23.1"
   },
   "scripts": {
-    "build": "webpack",
+    "build": "webpack --config webpack.prod.mts",
     "build:dev": "webpack --config webpack.dev.mts",
     "bump": "bumpp --preid alpha --no-commit --no-tag --no-push package.json package-lock.json README.md ./docs/index.md ./src/mushroom-strategy.ts",
     "docs:list": "mike list",
