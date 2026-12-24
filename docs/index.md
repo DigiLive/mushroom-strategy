@@ -66,11 +66,11 @@ Your support helps us grow and improve.
 
 [downloadsBadge]: https://img.shields.io/github/downloads/DigiLive/mushroom-strategy/total
 
-[releaseBadge]: https://img.shields.io/github/v/tag/digilive/mushroom-strategy?filter=v3.2.0&label=Release
+[releaseBadge]: https://img.shields.io/github/v/tag/digilive/mushroom-strategy?filter=v3.3.0&label=Release
 
 <!-- Repository References -->
 
-[releaseUrl]: https://github.com/DigiLive/mushroom-strategy/releases/tag/v3.2.0
+[releaseUrl]: https://github.com/DigiLive/mushroom-strategy/releases/tag/v3.3.0
 
 <!-- Other References -->
 
