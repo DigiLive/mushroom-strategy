@@ -1,5 +1,6 @@
 import { HomeAssistant } from '@digilive/home-assistant-frontend-types';
 
+import * as ar from '../translations/ar.json';
 import * as de from '../translations/de.json';
 import * as en from '../translations/en.json';
 import * as es from '../translations/es.json';
@@ -12,6 +13,7 @@ import { logMessage, lvlWarn } from './debug';
 
 /** Registry of currently supported languages */
 const languages: Record<string, unknown> = {
+  ar,
   de,
   en,
   es,
