@@ -152,7 +152,7 @@ Use `npm run build:dev` instead when you want a development build.
     Before creating or updating a snapshot, inspect the generated dashboard configuration and verify that it matches the
     expected behavior.
 
-Make sure to run Playwright with `--update-snapshots` or `npm run e2e:update-snapshots` after adding or updating test 
+Make sure to run Playwright with `--update-snapshots` or `npm run e2e:update-snapshots` after adding or updating test
 cases to generate new snapshots.
 
 ```bash

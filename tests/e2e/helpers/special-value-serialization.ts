@@ -22,6 +22,35 @@ export async function installJsonValueRestoration(page: Page): Promise<void> {
     };
 
     /**
+     * Checks whether a value is a registered special-value marker string.
+     *
+     * @param value - Candidate value to test.
+     * @returns True when the value matches an own key in SPECIAL_VALUES.
+     */
+    function isSpecialValueMarker(value: unknown): value is string {
+      return typeof value === 'string' && Object.hasOwn(SPECIAL_VALUES, value);
+    }
+
+    /**
+     * Extracts mutable entries and path segments for an array or plain object.
+     *
+     * @param container - Array or object to inspect.
+     * @param path - Current property path prefix.
+     * @returns Tuples of key, current value, and formatted child path.
+     */
+    function getContainerEntries(container: object, path: string): Array<[string | number, unknown, string]> {
+      if (Array.isArray(container)) {
+        return container.map((nested, index) => [index, nested, `${path}[${index}]`]);
+      }
+
+      return Object.entries(container).map(([key, nested]) => {
+        const nestedPath = path ? `${path}.${key}` : key;
+
+        return [key, nested, nestedPath];
+      });
+    }
+
+    /**
      * Restores special value markers recursively and logs each replacement.
      *
      * @param value - Value to inspect and restore.
@@ -29,53 +58,19 @@ export async function installJsonValueRestoration(page: Page): Promise<void> {
      * @param seen - Tracked objects and arrays to prevent circular recursion.
      */
     function restoreSpecialValues(value: unknown, path = '', seen = new WeakSet<object>()): void {
-      // Handle arrays separately because their values are accessed by index.
-      if (Array.isArray(value)) {
-        if (seen.has(value)) {
-          return;
-        }
-
-        seen.add(value);
-
-        value.forEach((nested: unknown, index) => {
-          const nestedPath = `${path}[${index}]`;
-
-          if (typeof nested === 'string' && Object.hasOwn(SPECIAL_VALUES, nested)) {
-            // Replace the marker with its actual JavaScript value.
-            value[index] = SPECIAL_VALUES[nested];
-
-            console.log(`[JSON Value Restoration] ${nestedPath}: ${nested} →`, value[index]);
-          } else {
-            // Continue searching inside nested arrays and objects.
-            restoreSpecialValues(nested, nestedPath, seen);
-          }
-        });
-
-        return;
-      }
-
-      // Primitive values and null cannot contain nested values.
-      if (value === null || typeof value !== 'object') {
-        return;
-      }
-
-      if (seen.has(value)) {
+      if (value === null || typeof value !== 'object' || seen.has(value)) {
         return;
       }
 
       seen.add(value);
 
-      // Inspect every property of an object, including nested configuration.
-      for (const [key, nested] of Object.entries(value)) {
-        const nestedPath = path ? `${path}.${key}` : key;
+      const target = value as Record<string | number, unknown>;
 
-        if (typeof nested === 'string' && Object.hasOwn(SPECIAL_VALUES, nested)) {
-          // Replace the marker directly on the original configuration object.
-          (value as Record<string, unknown>)[key] = SPECIAL_VALUES[nested];
-
-          console.log(`[JSON Value Restoration] ${nestedPath}: ${nested} →`, (value as Record<string, unknown>)[key]);
+      for (const [key, nested, nestedPath] of getContainerEntries(value, path)) {
+        if (isSpecialValueMarker(nested)) {
+          target[key] = SPECIAL_VALUES[nested];
+          console.log(`[JSON Value Restoration] ${nestedPath}: ${nested} →`, target[key]);
         } else {
-          // Recursively inspect the property's value.
           restoreSpecialValues(nested, nestedPath, seen);
         }
       }
