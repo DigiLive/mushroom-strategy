@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1019,6 +1019,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../contributing/end-to-end-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-End Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../contributing/workflow/" class="md-nav__link">
         
   
@@ -1185,7 +1213,7 @@ install <a href="https://github.com/kalkih/mini-graph-card" target="_blank">Mini
 <p>Please install the strategy with HACS as described above.<br>
 If you require testing a custom build for debug purposes, follow these steps:</p>
 <ol>
-<li>Build the strategy with <code>npm build</code> or <code>npm build-dev</code>.</li>
+<li>Build the strategy with <code>npm run build</code> or <code>npm run build:dev</code>.</li>
 <li>Copy the build file(s) to folder <code>&lt;your-hass-directory&gt;/www/community/mushroom-strategy</code>.</li>
 <li>If file <code>mushroom-strategy.js.gz</code> exists in that folder, rename or delete it.</li>
 </ol>

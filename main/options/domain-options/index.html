@@ -25,7 +25,7 @@
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1019,6 +1019,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../../contributing/end-to-end-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-End Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../contributing/workflow/" class="md-nav__link">
         
   
@@ -1288,31 +1316,31 @@ Each configuration is identified by a domain name and can have the following opt
 <td style="text-align: left;"><code>hidden</code></td>
 <td style="text-align: left;">boolean</td>
 <td style="text-align: left;"><code>false</code></td>
-<td style="text-align: left;">Set to <code>true</code> to exclude the domain from the dashboard.</td>
+<td style="text-align: left;">Set to <code>true</code> to exclude the domain from an Area view.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>hide_config_entities</code></td>
 <td style="text-align: left;">boolean</td>
 <td style="text-align: left;"><code>true</code></td>
-<td style="text-align: left;">Set to <code>false</code> to include config-entities to the dashboard.</td>
+<td style="text-align: left;">Set to <code>false</code> to include config-entities to views.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>hide_diagnostic_entities</code></td>
 <td style="text-align: left;">boolean</td>
 <td style="text-align: left;"><code>true</code></td>
-<td style="text-align: left;">Set to <code>false</code> to include diagnostic-entities to the dashboard.</td>
+<td style="text-align: left;">Set to <code>false</code> to include diagnostic-entities to views.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>hide_unavailable_entities</code></td>
 <td style="text-align: left;">boolean</td>
 <td style="text-align: left;"><code>false</code></td>
-<td style="text-align: left;">Set to <code>true</code> to hide unavailable entities from the dashboard.</td>
+<td style="text-align: left;">Set to <code>true</code> to hide unavailable entities from views.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>order</code></td>
 <td style="text-align: left;">number</td>
 <td style="text-align: left;">domain specific</td>
-<td style="text-align: left;">Ordering position of the domain entities in a view.</td>
+<td style="text-align: left;">Ordering position of the domain entities in an Area View.</td>
 </tr>
 <tr>
 <td style="text-align: left;"><code>show_controls</code></td>
@@ -1330,7 +1358,7 @@ Each configuration is identified by a domain name and can have the following opt
 <td style="text-align: left;"><code>title</code></td>
 <td style="text-align: left;">string</td>
 <td style="text-align: left;">domain specific</td>
-<td style="text-align: left;">Title of the domain in a view.</td>
+<td style="text-align: left;">Title of the domain in an Area view.</td>
 </tr>
 </tbody>
 </table>
@@ -1359,7 +1387,7 @@ Each configuration is identified by a domain name and can have the following opt
 <td style="text-align: left;"><code>hidden_domains</code></td>
 <td style="text-align: left;">array</td>
 <td style="text-align: left;">[]</td>
-<td style="text-align: left;">A list of domains to hide in the Miscellaneous sectiob of an Area view.</td>
+<td style="text-align: left;">A list of domains to hide in the Miscellaneous section of an Area view.</td>
 </tr>
 </tbody>
 </table>

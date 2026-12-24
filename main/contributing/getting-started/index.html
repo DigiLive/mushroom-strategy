@@ -18,14 +18,14 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../workflow/">
+        <link rel="next" href="../end-to-end-testing/">
       
       
         
       
       
       <link rel="icon" href="../../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -57,7 +57,7 @@
     
       <link rel="stylesheet" href="../../stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -997,6 +997,34 @@
   
   
     <li class="md-nav__item">
+      <a href="../end-to-end-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    End-to-End Testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../workflow/" class="md-nav__link">
         
   
@@ -1174,10 +1202,19 @@
 </li>
 <li>
 <p><strong>Install Python Documentation Tools</strong>:
+   If you contribute to the documentation, you'll need to install MkDocs and its dependencies.
    Navigate to the root of the cloned project (where <code>mkdocs.yml</code> is located) and install MkDocs along with the
-   necessary themes and plugins:</p>
-<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>mkdocs<span class="w"> </span>mkdocs-material<span class="w"> </span>mkdocs-material-extensions
+   necessary themes, extensions, and versioning tools:</p>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
 </code></pre></div>
+<p>When using any of these tools, make sure you have activated the correct Python environment (e.g., virtualenv, conda)
+if you are using one.</p>
+</li>
+<li>
+<p><strong>End-to-End Testing</strong>:
+   If you contribute to the source code, you may want to run the end-to-end tests to ensure your changes don't break
+   existing functionality.<br>
+   See the <a href="../end-to-end-testing/">Testing Guide</a> for more details on how to set up and run the tests.</p>
 </li>
 </ol>
 
