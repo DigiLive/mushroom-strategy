@@ -1,7 +1,7 @@
 # Mushroom Dashboard Strategy 🍄✨
 
 [![Release][releaseBadge]][releaseUrl]
-[![HACS][hacsBadge]][hacsUrl]
+![Downloads][downloadsBadge]
 [![Codacy][codacyBadge]][codacyUrl]
 
 ---
@@ -31,7 +31,7 @@ leveraging the power and aesthetics of Mushroom cards with minimal configuration
 
 Ready to transform your Home Assistant experience?
 
-The **Mushroom Dashboard Strategy** is available through HACS (Home Assistant Community Store).
+The **Mushroom Dashboard Strategy** is available through Home Assistant's Marketplace.
 
 ➡️ **[Explore the detailed documentation for Installation & Usage Guides!](https://digilive.github.io/mushroom-strategy/)**
 
@@ -64,7 +64,7 @@ We welcome contributions and feedback!
 
 [codacyBadge]: https://app.codacy.com/project/badge/Grade/24de1e79aea445499917d9acd5ce9e04
 
-[hacsBadge]: https://img.shields.io/badge/HACS-Default-blue
+[downloadsBadge]: https://img.shields.io/github/downloads/DigiLive/mushroom-strategy/total
 
 [releaseBadge]: https://img.shields.io/github/v/tag/digilive/mushroom-strategy?filter=v3.2.0&label=Release
 
@@ -75,5 +75,3 @@ We welcome contributions and feedback!
 <!-- Other References -->
 
 [codacyUrl]: https://app.codacy.com/gh/DigiLive/mushroom-strategy/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade
-
-[hacsUrl]: https://hacs.xyz
