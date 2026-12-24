@@ -26,21 +26,28 @@ export async function installJsonValueRestoration(page: Page): Promise<void> {
      *
      * @param value - Value to inspect and restore.
      * @param path - Property path of the current value.
+     * @param seen - Tracked objects and arrays to prevent circular recursion.
      */
-    function restoreSpecialValues(value: unknown, path = ''): void {
+    function restoreSpecialValues(value: unknown, path = '', seen = new WeakSet<object>()): void {
       // Handle arrays separately because their values are accessed by index.
       if (Array.isArray(value)) {
+        if (seen.has(value)) {
+          return;
+        }
+
+        seen.add(value);
+
         value.forEach((nested: unknown, index) => {
           const nestedPath = `${path}[${index}]`;
 
-          if (typeof nested === 'string' && nested in SPECIAL_VALUES) {
+          if (typeof nested === 'string' && Object.hasOwn(SPECIAL_VALUES, nested)) {
             // Replace the marker with its actual JavaScript value.
             value[index] = SPECIAL_VALUES[nested];
 
             console.log(`[JSON Value Restoration] ${nestedPath}: ${nested} →`, value[index]);
           } else {
             // Continue searching inside nested arrays and objects.
-            restoreSpecialValues(nested, nestedPath);
+            restoreSpecialValues(nested, nestedPath, seen);
           }
         });
 
@@ -52,18 +59,24 @@ export async function installJsonValueRestoration(page: Page): Promise<void> {
         return;
       }
 
+      if (seen.has(value)) {
+        return;
+      }
+
+      seen.add(value);
+
       // Inspect every property of an object, including nested configuration.
       for (const [key, nested] of Object.entries(value)) {
         const nestedPath = path ? `${path}.${key}` : key;
 
-        if (typeof nested === 'string' && nested in SPECIAL_VALUES) {
+        if (typeof nested === 'string' && Object.hasOwn(SPECIAL_VALUES, nested)) {
           // Replace the marker directly on the original configuration object.
           (value as Record<string, unknown>)[key] = SPECIAL_VALUES[nested];
 
           console.log(`[JSON Value Restoration] ${nestedPath}: ${nested} →`, (value as Record<string, unknown>)[key]);
         } else {
           // Recursively inspect the property's value.
-          restoreSpecialValues(nested, nestedPath);
+          restoreSpecialValues(nested, nestedPath, seen);
         }
       }
     }
@@ -86,7 +99,7 @@ export async function installJsonValueRestoration(page: Page): Promise<void> {
       // Restore special values before the dashboard generator processes its options.
       strategy.generateDashboard = async function (info: DashboardInfo): Promise<LovelaceConfig> {
         console.log('[JSON Value Restoration] Intercepted generateDashboard.');
-        restoreSpecialValues(info);
+        restoreSpecialValues(info?.config?.strategy?.options, 'config.strategy.options');
 
         return originalGenerateDashboard.call(this, info);
       };
@@ -97,7 +110,7 @@ export async function installJsonValueRestoration(page: Page): Promise<void> {
       // Apply the same restoration when an individual view is generated.
       strategy.generateView = async function (info: ViewInfo): Promise<LovelaceViewConfig> {
         console.log('[JSON Value Restoration] Intercepted generateView.');
-        restoreSpecialValues(info);
+        restoreSpecialValues(info?.view?.strategy?.options, 'view.strategy.options');
 
         return originalGenerateView.call(this, info);
       };
