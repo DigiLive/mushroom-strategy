@@ -1,7 +1,7 @@
 # :brown_mushroom: Welcome to the Mushroom Strategy Documentation
 
 [![Release][releaseBadge]][releaseUrl]
-![Downloads][downloadsBadge]
+[![Downloads][downloadsBadge]][releaseUrl]
 [![Codacy][codacyBadge]][codacyUrl]
 
 The **Mushroom Strategy** is an innovative solution for Home Assistant that empowers you to effortlessly create
