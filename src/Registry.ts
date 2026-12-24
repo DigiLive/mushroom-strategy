@@ -152,7 +152,8 @@ class Registry {
       .isNotHidden()
       .whereDisabledBy(null)
       .where((entity) => {
-        // Filter out config and diagnostic entities if the domain has hide_config_entities or hide_diagnostic_entities enabled.
+        // Filter out config and diagnostic entities if the domain has hide_config_entities or hide_diagnostic_entities
+        // enabled.
         const entityDomain = entity.entity_id.split('.', 1)[0];
         const domain = isSupportedDomain(entityDomain) ? entityDomain : 'default';
 
